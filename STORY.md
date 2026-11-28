@@ -139,7 +139,9 @@ Starts straight after the Stage 7 ending when everyone is alive. Side-scroller i
   - The split, every time: left door = Commander, Blaze, Hex, Nova; right door = Bruno, Rook, Frost, Volt. Dead or missing heroes just leave their team short.
     - With two of the three (Frost, Nova, Hex, drained or not), the player gets the same 5 s choice between them. Drained Hex is always an option.
     - Drained Hex's teleport needs both the Commander and Bruno present; otherwise she's hit by a tranquilizer before she can open a portal.
-    - If one door would have nobody behind it, the squad is tranquilized and the ending cutscene plays.
+    - Each door team needs at least one of its four heroes alive (left: Commander, Blaze, Hex, Nova; right: Bruno, Rook, Frost, Volt). If either side has nobody, the squad is tranquilized: Ending D.
+    - Drained Hex with the Commander or Bruno missing: she's hit before opening a portal: Ending D.
+    - Ending D is the only ending that can play at this point.
     - Tranquilized heroes are gone for the rest of the game but carry into the sequel.
   - Next: the two door routes (to come).
 - **Stage 10:** final boss. Then the cure room: the distribution system is broken and must be launched by hand from inside, killing whoever stays.
