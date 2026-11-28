@@ -123,7 +123,14 @@ Starts straight after the Stage 7 ending when everyone is alive. Side-scroller i
   - Server Room (easiest): Volt 99% and anyone with him 99%, his chain 50% stronger there; otherwise solo 65%, +10% per extra hero.
   - If a hero dies, another party must take over that route. Parties that meet are asked to team up (yes merges them).
   - Frost and Nova have no special room; their moments come later.
-  - Next: the corridor to the core (to come).
+  - The corridor to the core: the door slams shut behind the squad. On the level above, about 50 mysterious figures come to the rail and look down: the rogue group from the game's intro. One steps forward:
+    - Figure: "Humanity had its opportunity to be good, righteous. And it failed the test."
+    - Figure: "You think what lies beyond these doors will heal the world, reverse what we put in motion. But it will only start the cycle again."
+    - Commander: "Who are you?"
+    - Figure (ignoring him): "The best thing for you all is to lay down your weapons and let what's next happen to you."
+  - **Ending D** triggers if the squad has none of Frost, Hex or Nova (any one of them avoids it). The group fires down; the squad tries to defend with no cover and goes down to tranquilizer rounds. Slam to black: "Humanity falls." Flash: a gurney (who's on it is unclear), the focus on the monstrous aliens pushing it. Slam to black: "The team has fallen." Flash: closer on the aliens. Slam to black: "But they won't stay down... for long." Then an unclear shot of the team escaping an alien research facility in medical gowns. They reach a room with large windows; the squad (kept unclear) stands in the doorway as the camera pulls back out through the windows to reveal a massive spaceship in space.
+  - If Hex is drained (she teleported the squad in), something else happens here: details to come.
+  - Next: how the squad gets past the group when Ending D doesn't trigger (to come).
 - **Stage 10:** final boss. Then the cure room: the distribution system is broken and must be launched by hand from inside, killing whoever stays.
   - The player picks who stays, anyone including the Commander. That hero is unavailable in the sequel. If the Commander is picked, a random hero takes his place (story reasons). Details when the stage is built.
 - **Final cutscene:** the survivors on the island shore watch the chemical spread, killing the undead, the mutated and the virus. A massive alien ship appears overhead; the team is beamed up and the ship leaves.
