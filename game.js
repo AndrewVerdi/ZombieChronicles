@@ -952,7 +952,7 @@ function s9DList(){return[
   sh5('s9_d5','s8_i3_full',5,"",pullOut,{fx:(c,tt)=>{c.dim(.25);}}),
   sh5('s9_d6','s8_i1',6,"",pullOut,{fx:(c,tt)=>{c.dim(Math.max(0,(tt-4.8)*.8));}})];}
 function s9SaveList(who){const L={frost:"Frost threw up a wall of ice. The rounds shattered against it. Two doors, one on each side.",nova:"Nova put a round into the canister on the wall. In the blast and the smoke, the squad split for the two doors.",
-  hex:"Hex threw up a shield over the squad. They ran for the two doors.",hexd:"Hex had just enough left: the Commander and Bruno vanished in a flash of violet. The rest of the squad went down."};
+  hex:"Hex threw up a shield over the squad. They ran for the two doors.",hexd:"Hex had just enough left: the Commander and Bruno vanished in a flash of green. The rest of the squad went down."};
   return[sh5('s9_s_'+who,'s2',5.5,L[who],pushIn,{snd:()=>who==='nova'?SND.explosion(.8):SND.glass?SND.glass():0,fx:(c,tt)=>{if(who==='nova'&&tt<.5)c.shake=6;}})];}
 function s9EndList(stay,core){const parts=[];if(stay.includes('frost'))parts.push("Frost froze the gap shut behind them and stayed to keep it sealed.");if(stay.includes('blaze'))parts.push("Blaze held the hole in the wall with her flame.");
   return[sh5('s9_c1','s8_e1_full',5.5,"The doors closed before the rogue agents and the splitters could get in.",pushIn,{snd:()=>SND.explosion(.5)}),
