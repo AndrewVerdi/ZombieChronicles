@@ -148,7 +148,12 @@ Starts straight after the Stage 7 ending when everyone is alive. Side-scroller i
     - Left: Commander, through the vent: slow, the team defends its position for 2:30. Blaze torches a weak spot in the wall: 2:00. Hex (full strength) tries to teleport the team, a tech shield blocks her and knocks her out; the team picks another option and its time doubles. Nova hacks the door: 1:30.
     - Left with Hex knocked out and only one other hero: defend her and wait for the other team to open the door, or try the other hero's option. Nova's or Blaze's attempt fails and they're gone (back in the sequel). The Commander's vent works, but Hex is gone when he gets through (he sees she's missing through the glass and doesn't open the door; back in the sequel). With 3-4 heroes it's just harder: one works the door, the other(s) defend.
     - Right: Bruno has no way through. If it's just the Commander and Bruno, the Commander has 4:00 to reach the end and go up through the vent to unlock Bruno's door; if time runs out, Bruno is gone when he gets there (back in the sequel). Rook goes through the vent like the Commander (time to set). Frost freezes the door: Bruno breaks it after 1:00, or it takes 2:00 without him. Volt tries to overload the door, it deflects and knocks him out; then the same as Hex.
-  - View: side-scroller (to confirm).
+    - Rook's vent: 2:30, like the Commander's. If the 10 s choice runs out, the hero with the most health is picked, good choice or not.
+    - Hex or Volt knocked out with one other hero: the only right option is to defend and wait for the other team to open the door from the core (no time limit). Nova, Blaze or Frost trying their own option fails and they're gone; Bruno can only defend. Rook's vent works but Volt is gone when he looks back through the glass (like the Commander and Hex). All of these come back in the sequel.
+    - Hex or Volt alone in their corridor: they try, knock themselves out, and are gone (back in the sequel).
+    - Only Bruno alone has a time limit for the other team opening his door: 4:00 for the Commander (this is also the drained-Hex case: Commander alone left, Bruno alone right, the Commander takes the vent solo).
+    - Horde: defending is harder.
+  - View: side-scroller (the team you control full screen, the other as a progress meter you tap to switch; door choices play as hold-outs).
   - Next: the core (to come).
 - **Stage 10:** final boss. Then the cure room: the distribution system is broken and must be launched by hand from inside, killing whoever stays.
   - The player picks who stays, anyone including the Commander. That hero is unavailable in the sequel. If the Commander is picked, a random hero takes his place (story reasons). Details when the stage is built.
