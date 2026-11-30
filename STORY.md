@@ -152,9 +152,9 @@ Starts straight after the Stage 7 ending when everyone is alive. Side-scroller i
     - Hex or Volt knocked out with one other hero: the only right option is to defend and wait for the other team to open the door from the core (no time limit). Nova, Blaze or Frost trying their own option fails and they're gone; Bruno can only defend. Rook's vent works but Volt is gone when he looks back through the glass (like the Commander and Hex). All of these come back in the sequel.
     - Hex or Volt alone in their corridor: they try, knock themselves out, and are gone (back in the sequel).
     - Only Bruno alone has a time limit for the other team opening his door: 4:00 for the Commander (this is also the drained-Hex case: Commander alone left, Bruno alone right, the Commander takes the vent solo).
-    - Horde: defending is harder.
+    - Horde: door timers stay the same, defending is harder. If Hex or Volt is chosen and knocked out, the team's next option takes double time in Normal, double plus 1:00 in Horde.
   - View: side-scroller (the team you control full screen, the other as a progress meter you tap to switch; door choices play as hold-outs).
-  - Next: the core (to come).
+  - Stage 9 ends when the squad gets through the doors into the core. The core is Stage 10.
 - **Stage 10:** final boss. Then the cure room: the distribution system is broken and must be launched by hand from inside, killing whoever stays.
   - The player picks who stays, anyone including the Commander. That hero is unavailable in the sequel. If the Commander is picked, a random hero takes his place (story reasons). Details when the stage is built.
 - **Final cutscene:** the survivors on the island shore watch the chemical spread, killing the undead, the mutated and the virus. A massive alien ship appears overhead; the team is beamed up and the ship leaves.
