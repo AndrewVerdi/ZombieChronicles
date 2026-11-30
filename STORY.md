@@ -143,7 +143,13 @@ Starts straight after the Stage 7 ending when everyone is alive. Side-scroller i
     - Drained Hex with the Commander or Bruno missing: she's hit before opening a portal: Ending D.
     - Ending D is the only ending that can play at this point.
     - Tranquilized heroes are gone for the rest of the game but carry into the sequel.
-  - Next: the two door routes (to come).
+  - The two corridors (left: Commander, Blaze, Hex, Nova; right: Bruno, Rook, Frost, Volt): separate lab corridors with experiments going on, splitters, and rogue-group soldiers with tech guns firing lethal rounds (damage) and stun rounds (knocked out 3 s; ducking dodges). Both teams move at once; the player switches between them or lets them move on their own. A progress meter per team; a team flashes red when in distress. At the end of each, a door to the core whose lever is on the other side.
+  - At the door, 10 s to choose how to get through:
+    - Left: Commander, through the vent: slow, the team defends its position for 2:30. Blaze torches a weak spot in the wall: 2:00. Hex (full strength) tries to teleport the team, a tech shield blocks her and knocks her out; the team picks another option and its time doubles. Nova hacks the door: 1:30.
+    - Left with Hex knocked out and only one other hero: defend her and wait for the other team to open the door, or try the other hero's option. Nova's or Blaze's attempt fails and they're gone (back in the sequel). The Commander's vent works, but Hex is gone when he gets through (he sees she's missing through the glass and doesn't open the door; back in the sequel). With 3-4 heroes it's just harder: one works the door, the other(s) defend.
+    - Right: Bruno has no way through. If it's just the Commander and Bruno, the Commander has 4:00 to reach the end and go up through the vent to unlock Bruno's door; if time runs out, Bruno is gone when he gets there (back in the sequel). Rook goes through the vent like the Commander (time to set). Frost freezes the door: Bruno breaks it after 1:00, or it takes 2:00 without him. Volt tries to overload the door, it deflects and knocks him out; then the same as Hex.
+  - View: side-scroller (to confirm).
+  - Next: the core (to come).
 - **Stage 10:** final boss. Then the cure room: the distribution system is broken and must be launched by hand from inside, killing whoever stays.
   - The player picks who stays, anyone including the Commander. That hero is unavailable in the sequel. If the Commander is picked, a random hero takes his place (story reasons). Details when the stage is built.
 - **Final cutscene:** the survivors on the island shore watch the chemical spread, killing the undead, the mutated and the virus. A massive alien ship appears overhead; the team is beamed up and the ship leaves.
