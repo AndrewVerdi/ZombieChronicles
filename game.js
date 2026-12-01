@@ -3430,7 +3430,12 @@ function s7RoofUpdate(S,dt){const F=S.frost,H=HORDE();if(F.dmgT>0)F.dmgT-=dt;
   const live=S.roof.filter(e=>!e.dead&&!(e.clim>0)&&!(e.frozen>0)).sort((a,b)=>Math.abs(a.x-F.x)-Math.abs(b.x-F.x));
   F.tg=live[0]||null;if(F.tg){const e=F.tg;e.frz+=dt;if(e.frz>=2.5){e.frozen=8;F.tg=null;S.fx.push({k:'frz',x:e.x,y:S7_RY-50,t:.5});SND.glass&&SND.glass();}
     F.fireT-=dt;if(F.fireT<=0){F.fireT=.5;s7Dmg(S,e,6);S.fx.push({k:'ice',x1:F.x,y1:S7_RY-60,x2:e.x,y2:S7_RY-60,t:.18});}}
-  for(const g of team){g.fireT=(g.fireT||0)-dt;const tgts=S.roof.filter(e=>!e.dead&&!(e.clim>0));if(g.fireT<=0&&tgts.length&&!(S.boss&&S.boss.y<S7_SH)){g.fireT=.25;g.flash=.08;for(const id of s7Alive(g))s7Dmg(S,tgts[Math.floor(Math.random()*Math.min(2,tgts.length))],S7_DPS[id]*.25);}}
+  /* the teams on the roof split up: some turn on the horde, the rest stay on the Ward */
+  const tgts=S.roof.filter(e=>!e.dead&&!(e.clim>0)).sort((a,b)=>Math.abs(a.x-S7_DOOR)-Math.abs(b.x-S7_DOOR)),wardUp=S.boss&&S.boss.y<S7_SH;S.onHorde={};
+  for(const g of team){g.fireT=(g.fireT||0)-dt;if(!tgts.length)continue;const al=s7Alive(g);
+    const n=!wardUp?al.length:Math.min(al.length,tgts.length>=3?Math.ceil(al.length/2):1),ids=al.slice().sort((a,b)=>(a==='hex'?1:0)-(b==='hex'?1:0)).slice(0,n);
+    for(const id of ids)S.onHorde[id]=1;
+    if(g.fireT<=0){g.fireT=.25;g.flash=.08;ids.forEach((id,i)=>{const e=tgts[i%Math.min(3,tgts.length)];s7Dmg(S,e,S7_DPS[id]*.25*(wardUp?1.3:1));if(Math.random()<.5)S.fx.push({k:'down',x1:g.x,y1:S7_RY-60,x2:e.x,y2:S7_RY-55,t:.08});});}}
   S.roof=S.roof.filter(e=>!e.dead||e.dt<1.6);
   if(F.hp<=0&&!R.over){R.over=true;R.s7Fail='frost';s7Lose();}}
 
@@ -3448,7 +3453,7 @@ function s7BossUpdate(S,dt){const B=S.boss;if(!B)return;
   if(B.roar>0)B.roar-=dt;if(B.hflash>0)B.hflash-=dt;for(const h of B.hand){if(h.cd>0)h.cd-=dt;if(h.flash>0)h.flash-=dt;}if(B.gcd>0)B.gcd-=dt;
   if(B.drop>0){const m=Math.min(B.drop,520*dt);B.drop-=m;B.y=Math.min(B.y0,B.y+m);}
   if(B.stag>0){B.stag-=dt;}else{B.y-=B.v*dt;B.reach+=dt*.45;}
-  let dps=8;for(const g of S.teams)if(g.state==='roof')for(const id of s7Alive(g))dps+=S7_DPS[id]*.35;
+  let dps=8;for(const g of S.teams)if(g.state==='roof')for(const id of s7Alive(g))if(!(S.onHorde&&S.onHorde[id]))dps+=S7_DPS[id]*.48;
   if(B.y<S7_SH-200){B.hp-=dps*dt;S.downT=(S.downT||0)-dt;if(S.downT<=0){S.downT=.18;const g=S.teams.filter(q=>q.state==='roof'&&s7Alive(q).length),q=g[Math.floor(Math.random()*g.length)];
     const sx=q?q.x+(Math.random()-.5)*80:S.frost.x;S.fx.push({k:'down',x1:sx,y1:S7_RY-20,x2:S7_CX+(Math.random()-.5)*220,y2:B.y+40+Math.random()*200,t:.12});}}
   if(B.hp<=0){B.hp=0;B.fall=.01;R.banner={txt:'THE WARD IS FALLING',t:3,col:'#5ee08a'};story('ward_defeated',{});return;}
@@ -3607,7 +3612,7 @@ function s7SideSpr(id,row,i,x,feet,hgt,flip,alpha){const L=typeof SIDEM!=='undef
 function s7Atl(type,anim,i,x,feet,hgt,flip,alpha){const M=META[type];if(!atlasReady||!M||!M[anim])return false;const A=M[anim],fr=A[((i%A.length)+A.length)%A.length],r=RECTS[fr],ref=RECTS[(M.walk||M.idle||A)[0]],k=hgt/ref[3];
   S7LAST={img:ATL,sx:r[0],sy:r[1],sw:r[2],sh:r[3],ax:r[4],ay:r[5],k,x,feet,flip};
   ctx.save();if(alpha!=null)ctx.globalAlpha=alpha;ctx.translate(x,feet);if(flip)ctx.scale(-1,1);ctx.drawImage(ATL,r[0],r[1],r[2],r[3],-r[4]*k,-r[5]*k,r[2]*k,r[3]*k);ctx.restore();return true;}
-function s7ZSpr(e,feet,h,fl,al,row,fi){if(e.type==='armored')return s7SideSpr('armored',row==='attack'?'attack':row==='death'?'death':row==='hit'?'hit':'walk',fi,e.x,feet,h,fl,al)||s7Atl('armored',row==='attack'?'attack':row==='death'?'death':'walk',fi,e.x,feet,h,fl,al);return s7SideSpr(e.type,row,fi,e.x,feet,h,fl,al);}
+function s7ZSpr(e,feet,h,fl,al,row,fi){if(e.type==='armored')return s7SideSpr('armored',row==='attack'?'attack':row==='death'?'death':row==='hit'?'hit':'walk',fi,e.x,feet,h,!fl,al)||s7Atl('armored',row==='attack'?'attack':row==='death'?'death':'walk',fi,e.x,feet,h,fl,al);return s7SideSpr(e.type,row,fi,e.x,feet,h,fl,al);}
 function s7Zombie(e,feet){S7LAST=null;s7ZombieD(e,feet);e._d=S7LAST;if(e._d){e._d.dy=(!e.legs&&!e.dead)?S7_E[e.type].h*.4:0;e._d.clip=(!e.legs&&!e.dead)?feet:null;}}
 /* tinted copies of a sprite sheet, for hit flashes and ice */
 const S7TINT=new Map();
