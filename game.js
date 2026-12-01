@@ -4736,6 +4736,8 @@ function drawPortraits(){drawEnemyThumbs();
   });
 }
 function ui(){
+  /* a cutscene left running under a menu would sit invisibly on top of its buttons: drop it */
+  if(state!=='intro'&&typeof clayer!=='undefined'&&clayer&&!clayer.hidden&&!(cine&&cine.done&&state==='s9ch')){if(cine)cine=null;clayer.hidden=true;for(const q of clayer.querySelectorAll('.cchoice,.cmini,.cshout'))q.remove();}
   hud.hidden=!(state==='play'||state==='pause')||!!(R&&(R.s6||R.s7));
   ov.hidden=state==='play'||state==='intro'||state==='blaze'||state==='volt'||state==='side'||state==='drive'||state==='snipe'||state==='s9ch'||state==='s9volt'||state==='s9r'||state==='s9wait';
   resize();
