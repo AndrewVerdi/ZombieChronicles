@@ -155,6 +155,17 @@ Starts straight after the Stage 7 ending when everyone is alive. Side-scroller i
     - Horde: door timers stay the same, defending is harder. If Hex or Volt is chosen and knocked out, the team's next option takes double time in Normal, double plus 1:00 in Horde.
   - View: side-scroller (the team you control full screen, the other as a progress meter you tap to switch; door choices play as hold-outs).
   - Stage 9 ends with a cutscene: the doors are closed before the rogue agents and splitters can get in. If Frost froze the door, she freezes the gap shut and stays. If Blaze burned through the wall, she holds the hole with her flame and stays. Knocked-out Hex and Volt stay, and the player picks one hero to watch over them, who also stays. None of these are available for Stage 10. Then a shot of the available heroes looking at the core (anything from all 8 down to 1). The core is Stage 10.
+- **Stage 10 opening (draft, from Andrew):**
+  - A portal opens in front of the core; the rogue speaker from Stage 9 steps out: "You don't understand what you are meddling with, you pea-brained human." Close-up, menacing: "As I mentioned before, humanity's run is over. Now yield."
+  - Portals open on both sides of the room and rogue troops pour through; the squad is surrounded. Heroes who stayed at the Stage 9 doors (Frost, Blaze) are cut off from the group, not lost.
+  - A long metal bridge to the core starts retracting. A 10-second choice; each option shows only the action (no names) and appears only if the heroes it needs are available:
+    - **Abrasive action:** Commander, Rook and Nova leap onto the retracting bridge and charge the rogue at the core; the rest fend off the troops.
+    - **Ice bridge:** Frost freezes the bridge. Commander, Frost, Volt and Blaze make it across; the bridge buckles under Bruno, who leaps back to defend with everyone else.
+    - **Shielded hope** (Hex not drained): Hex shields the squad and teleports everyone onto the bridge. Timed boss fight: when time runs out, 2 attackers peel back to defend. With only 2 attacking, Ending C.
+    - **High voltage:** Volt overcharges and shorts out the bridge; the whole squad makes the jump except one hero the player picks to stay and protect the weakened Volt.
+    - **Brute force:** Bruno holds the bridge's rails, the Commander braces him, the team jumps across; Rook is last over, then leaps back when Bruno and the Commander start to slip toward the void. Those three defend. If the squad is only Bruno, Rook and the Commander, Ending C.
+    - **Indecisive** (timer runs out): Bruno smirks and throws the Commander onto the bridge; Rook vaults off Bruno to follow. The Commander and Rook fight the boss.
+  - **Ending C:** the remaining party is subdued, taken to an alien facility, then the latter part of Ending D plays (the alien ship; they escape and find they're in space).
 - **Stage 10:** final boss. Then the cure room: the distribution system is broken and must be launched by hand from inside, killing whoever stays.
   - The player picks who stays, anyone including the Commander. That hero is unavailable in the sequel. If the Commander is picked, a random hero takes his place (story reasons). Details when the stage is built.
 - **Final cutscene:** the survivors on the island shore watch the chemical spread, killing the undead, the mutated and the virus. A massive alien ship appears overhead; the team is beamed up and the ship leaves.
