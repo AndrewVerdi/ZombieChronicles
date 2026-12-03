@@ -1335,7 +1335,7 @@ function s10OpenList(){return[
   sh5('s10_o1','s9_c3_'+s10Cast(),5.5,"A portal tore open in front of the core. The masked figure from the catwalk stepped out.",pushIn,{fx:(c,tt)=>{c.glow(.5,.35,.3,.3+.2*Math.sin(tt*3),'182,242,58');}}),
   sh5('s10_o2','s9_r3',5,"Figure: \"You don't understand what you are meddling with, you pea-brained human.\"",pushIn),
   sh5('s10_o3','s9_r3',5,"Figure: \"As I mentioned before, humanity's run is over. Now yield.\"",pushIn),
-  sh5('s10_o4','s9_r2',5,"Portals opened on both sides of the room. Rogue troops poured through. The squad was surrounded.",pullOut),
+  sh5('s10_o4','s9_r2',5,"Portals opened behind them. Rogue troops poured through. The squad was trapped at the edge.",pullOut),
   sh5('s10_o5','s9_c3_'+s10Cast(),5,"Then the long metal bridge to the core began to retract.",pullOut,{snd:()=>SND.explosion(.3),fx:(c,tt)=>{if(tt<.5)c.shake=3;}})];}
 
 /* ---------- the bridge choice ---------- */
