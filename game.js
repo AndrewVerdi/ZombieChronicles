@@ -281,7 +281,7 @@ function persist(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){
 /* checkpoint: the wave you're on, so Continue drops you back at its start */
 function checkpoint(){if(!R)return;if(R.s5||R.s6||R.s7||R.s8)return;if(R.cfa){cfaCkpt(R.cfaAt||'f1');return;}if(R.cfb){cfbCkpt(R.cfbAt||1);return;}markReach(R.forest?'3f':String(R.stage||1),R.stage===2?1:R.wave);save.ckpt={stage:R.forest?'3f':(R.stage||1),wave:R.stage===2?1:R.wave,hex:!!save.heroes.hex};persist();}
 function clearCkpt(){if(save.ckpt){delete save.ckpt;persist();}}
-const ckptLabel=c=>c.stage==='9'?'Stage 9 · The Lab, '+(c.wave==='rooms'?'the buttons':c.wave==='corridor'?'the corridors':'the wall'):c.stage==='8'?'Stage 8 · The Island, wave '+c.wave:c.stage==='7'?'Stage 7 · Nova\'s Watch, '+(c.wave==='rescue'?'Nova\'s rescue':c.wave==='roof'?'the roof':'the climb'):c.stage==='6'?'Stage 6 · The Drive, '+(c.wave==='start'?'the forest road':c.wave==='hwy'?'the highway':'Mega City'):c.stage==='5'?'Stage 5 · The Forest Run, '+(c.wave==='w1'?'wave 1':c.wave==='rit'?'the ritual':'the ranger station'):c.stage==='4a'?'Stage 4 · Cyber Future, '+(c.wave==='vault'?'containment':c.wave==='f4'?'the hall':'floor '+String(c.wave).slice(1)):c.stage===2?'Stage 2 · The Escape':c.stage===3?(c.wave==='end'?'Stage 3 · The Empty Town, ending':'Stage 3 · The Empty Town, wave '+c.wave):c.stage==='4b'?'Stage 4 · Cyber Future, '+(c.wave===1?'the courtyard':'floor '+String(c.wave).slice(1)):c.stage==='3f'?(c.wave==='end'?'Stage 3 · The Forest, ending':'Stage 3 · The Forest, wave '+c.wave):'Stage 1 · wave '+c.wave;
+const ckptLabel=c=>c.stage==='10'?'Stage 10 · The Core':c.stage==='9'?'Stage 9 · The Lab, '+(c.wave==='rooms'?'the buttons':c.wave==='corridor'?'the corridors':'the wall'):c.stage==='8'?'Stage 8 · The Island, wave '+c.wave:c.stage==='7'?'Stage 7 · Nova\'s Watch, '+(c.wave==='rescue'?'Nova\'s rescue':c.wave==='roof'?'the roof':'the climb'):c.stage==='6'?'Stage 6 · The Drive, '+(c.wave==='start'?'the forest road':c.wave==='hwy'?'the highway':'Mega City'):c.stage==='5'?'Stage 5 · The Forest Run, '+(c.wave==='w1'?'wave 1':c.wave==='rit'?'the ritual':'the ranger station'):c.stage==='4a'?'Stage 4 · Cyber Future, '+(c.wave==='vault'?'containment':c.wave==='f4'?'the hall':'floor '+String(c.wave).slice(1)):c.stage===2?'Stage 2 · The Escape':c.stage===3?(c.wave==='end'?'Stage 3 · The Empty Town, ending':'Stage 3 · The Empty Town, wave '+c.wave):c.stage==='4b'?'Stage 4 · Cyber Future, '+(c.wave===1?'the courtyard':'floor '+String(c.wave).slice(1)):c.stage==='3f'?(c.wave==='end'?'Stage 3 · The Forest, ending':'Stage 3 · The Forest, wave '+c.wave):'Stage 1 · wave '+c.wave;
 function resumeCkpt(){const c=save.ckpt;if(!c)return;if(!legacy().current)legacyStart(save.mode||'normal');SX=0;camX=0;
   if(c.stage===2)startStage2();
   else if(c.stage===3){startStage3();if(c.wave==='end'){R.wave=3;startTownEnd();}else if(c.wave>1)startWave3(c.wave);}
@@ -291,6 +291,7 @@ function resumeCkpt(){const c=save.ckpt;if(!c)return;if(!legacy().current)legacy
   else if(c.stage==='6'){s6Start(c.wave,1);}
   else if(c.stage==='7'){s7Start(c.wave,1);}
   else if(c.stage==='8'){s8Start(c.wave,1);}
+  else if(c.stage==='10'){s10Start('core',1);}
   else if(c.stage==='9'){s9Start(c.wave,1);if(c.drained&&R.s9)R.s9.drained=1;}
   else if(c.stage==='3f'){startForest();if(c.wave==='end'){if(c.hex&&save.away&&save.away.hex){save.heroes.hex=save.away.hex;delete save.away.hex;if(save.active.length<MAX_ACTIVE)save.active.push('hex');}R.wave=4;startForestEnd();}else if(c.wave>1){if(c.hex&&save.away&&save.away.hex){save.heroes.hex=save.away.hex;delete save.away.hex;if(save.active.length<MAX_ACTIVE)save.active.push('hex');}startWaveF(c.wave);}}
   else newRun(c.wave);}
@@ -897,7 +898,7 @@ function s9Squad(){return S9_ALL.filter(s9Alive);}
 function s9Hp(id){return s9Alive(id)?getHp(id):0;}
 /* a hero dies for good (Stage 9 rules: no downed state, the Commander too) */
 function s9Kill(id,why,sequel){const N=R.s9;if(!s9Alive(id))return;story('s9_hero_lost',{hero:id,why});
-  if(id==='cmd'){N.cmdDead=1;save.cmdHp=0;}else{delete save.heroes[id];if(save.downed)delete save.downed[id];save.active=save.active.filter(h=>h!==id);if(!save.fallen.includes(id))save.fallen.push(id);}
+  if(id==='cmd'){N.cmdDead=1;save.cmdHp=0;save.cmdDead=1;}else{delete save.heroes[id];if(save.downed)delete save.downed[id];save.active=save.active.filter(h=>h!==id);if(!save.fallen.includes(id))save.fallen.push(id);}
   if(sequel){save.sequel=save.sequel||[];if(!save.sequel.includes(id))save.sequel.push(id);}
   N.lost.push(id);persist();}
 const S9_HEROLOOK={cmd:"the Commander (short messy brown hair, stubble, a scar across one eyebrow, dark charcoal and violet tactical armor with a yellow and black hazard stripe on his left shoulder, a black tactical rifle)"};
@@ -972,18 +973,19 @@ function s9EndList(stay,core,kos,watch){const mid=[];kos=kos||[];
 
 /* ---------- endings and the stage finish ---------- */
 function s9TheEnd(letter,why){story('ending',{letter,why});legacyEnd('ending_'+letter);save.ending=letter;delete save.ckpt;persist();state='end9';R.s9end={letter,why};ui();}
-function s9EndHTML(){const E=R.s9end||{letter:'?'};const T={F:'Ending F · The Last Round',E:'Ending E · The Few',D:'Ending D · The Fall'}[E.letter]||'The End';
+function s9EndHTML(){const E=R.s9end||{letter:'?'};const T={S:'Secret Ending · The Last Commander',A:'Ending A · All of Us',B:'Ending B · The Healing',C:'Ending C · Taken',F:'Ending F · The Last Round',E:'Ending E · The Few',D:'Ending D · The Fall'}[E.letter]||'The End';
+  const msg={S:'The Commander set off the cure alone, and woke up somewhere else. Someone out there needs him.',A:'The whole squad made it. The world is healing, and the galaxy needs them next.',B:'The world is healing. Not everyone made it to see it.',C:'The squad was taken at the core. Who was taken carries on into the next chapter.',D:'The squad was taken in the lab. Who was taken carries on into the next chapter.'}[E.letter]||'The squad never got inside the lab. Who was taken carries on into the next chapter.';
   return `<h1 class="title">THE END<span>${T}</span></h1><div class="stripe"></div>
-  <p class="sub">${E.letter==='D'?'The squad was taken in the lab.':'The squad never got inside the lab.'} Who was taken carries on into the next chapter.</p>
-  <p class="sub" style="color:#ffc53d">There are better endings. Keep more of the squad alive to find them.</p>
+  <p class="sub">${msg}</p>
+  ${E.letter==='A'?'<p class="sub" style="color:#b6f23a">The best ending. Thank you for playing.</p>':E.letter==='S'?'<p class="sub" style="color:#b6f23a">You found the secret ending.</p>':'<p class="sub" style="color:#ffc53d">There are better endings. Keep more of the squad alive to find them.</p>'}
   <div class="btns"><button class="btn" data-act="menu">Back to title</button><button class="btn ghost" data-act="roster">Squad &amp; stats</button></div>`;}
 function s9WinHTML(){const N=R.s9||{},core=N.core||[];return `<h1 class="title">STAGE 9<span>COMPLETE</span></h1><div class="stripe"></div>
   <p class="sub">${core.length} reached the core: ${core.map(s9NM).join(', ')||'nobody'}.${(N.stayers||[]).length?' Holding the doors: '+N.stayers.map(s9NM).join(', ')+'.':''}</p>
   <p class="sub">Stage 10, the core, is next.</p>
-  <div class="btns"><button class="btn" data-act="menu">Back to title</button><button class="btn ghost" data-act="roster">Squad &amp; stats</button><button class="btn ghost" data-act="s9">Play Stage 9 again</button></div>`;}
+  <div class="btns"><button class="btn" data-act="s10">Into the core · Stage 10</button><button class="btn ghost" data-act="menu">Back to title</button><button class="btn ghost" data-act="roster">Squad &amp; stats</button><button class="btn ghost" data-act="s9">Play Stage 9 again</button></div>`;}
 
 /* ---------- 1. the wall ---------- */
-function s9Start(at,skip){s9Load();stageRevive();for(const id of REVD)if(save.heroes[id])setHp(id,maxHp(id));REVD=[];s8Load();sideLoad();
+function s9Start(at,skip){s9Load();stageRevive();delete save.cmdDead;for(const id of REVD)if(save.heroes[id])setHp(id,maxHp(id));REVD=[];s8Load();sideLoad();
   for(const id of['cmd',...Object.keys(save.heroes)])setHp(id,maxHp(id));
   R={stage:9,s9:{lost:[],cmdDead:0,drained:0,core:[],stayers:[]},wave:1,wall:0,wallMax:1,en:[],bu:[],cr:[],pa:[],bolts:[],tx:[],cd:{},an:{},banner:null,dead:[],queue:[],kills:0,spawnLeft:0,spawnTotal:0,proj:[],sayQ:[]};
   at=at||'wall';markReach('9',at);save.ckpt={stage:'9',wave:at};persist();
@@ -1172,7 +1174,7 @@ function s9RoomsMove(e){const N=R.s9;const rc=cv.getBoundingClientRect(),x=(e.cl
   if(N.stick&&N.stick.pid===e.pointerId){N.stick.dx=x-N.stick.x0;N.stick.dy=(y-N.stick.y0)/S9_YS;}}
 function s9RoomsUp(e){if(!(R&&R.s9))return;const N=R.s9,id=e&&e.pointerId;if(N.aim&&(id==null||N.aim.pid===id))N.aim=null;if(N.stick&&(id==null||N.stick.pid===id))N.stick=null;}
 
-function s9DrawAll(){const N=R.s9;if(state==='s9volt'){s9VoltDraw();return true;}
+function s9DrawAll(){const N=R.s9;if(R.s10&&R.s10.on&&(state==='s10'||state==='pause'||state==='s9ch')){s10Draw();if(R.choice)s9ChoiceDraw();return true;}if(state==='s9volt'){s9VoltDraw();return true;}
   const rooms=N.parties&&!(R.side&&R.side.on)&&(state==='s9r'||state==='s9wait'||state==='pause'||state==='s9ch');
   if(rooms)s9RoomsDraw();else if(R.side&&R.side.on)drawSide();else{ctx.fillStyle='#0b0910';ctx.fillRect(0,0,WW,WH);}
   if(R.choice)s9ChoiceDraw();return true;}
@@ -1311,9 +1313,230 @@ function s9CorTapTeam(x,y){const cx=WW/2+40;if(y>6&&y<46){const f=x<cx+5?1:2;if(
 function s9Finish(){const N=R.s9,C=N.cor;const core=[],stay=[];for(const f of[1,2]){const T=C.team[f];if(!T.in)continue;for(const id of T.ids){if(!s9Alive(id))continue;if(T.stay.includes(id))stay.push(id);else if(T.ko.includes(id))stay.push(id);else core.push(id);}}
   const kos=[1,2].flatMap(f=>C.team[f].in?C.team[f].ko.filter(s9Alive):[]);
   const end=watch=>{if(watch){core.splice(core.indexOf(watch),1);stay.push(watch);}N.core=core;N.stayers=stay;R.side.on=0;R.hk=null;
-    const L=s9EndList(stay,core,kos,watch);cineLoad(L);startIntro(()=>{save.s10=core.slice();save.s10stay=stay.slice();save.cleared=Math.max(save.cleared||0,9);save.s9Done=1;legacyStage&&legacyStage(9);story('stage_clear_lab',{core,stay});save.gold+=1000;delete save.ckpt;persist();state='win9';ui();},L);};
+    const L=s9EndList(stay,core,kos,watch);cineLoad(L);startIntro(()=>{save.s10=core.slice();save.s10stay=stay.slice();save.s9Drained=R.s9.drained?1:0;save.cleared=Math.max(save.cleared||0,9);save.s9Done=1;legacyStage&&legacyStage(9);story('stage_clear_lab',{core,stay});save.gold+=1000;delete save.ckpt;persist();state='win9';ui();},L);};
   if(kos.length&&core.length>=2){s9Choice('WHO WATCHES '+kos.map(s9NM).join(' & ').toUpperCase()+'?',core.map(id=>({id,label:s9NM(id),val:id})),10,()=>core[core.length-1],end,'They stay behind with them.');return;}
   end(null);}
+
+
+/* ===================== STAGE 10: THE CORE =====================
+   Opening cutscene, the bridge choice (10 s), a top-down fight on the core platform (the speaker, then Nor'flak the Seeker),
+   then the sacrifice and Endings A / B / C / the secret ending. Deaths are permanent (Stage 9 rules). */
+const S10_ORDER=['core'];
+const S10_SUB=['bruno','nova','blaze','volt','frost','hex','rook'];
+function s10In(id){return R.s10.core.includes(id)&&s9Alive(id);}
+function s10Start(at,skip){s9Load();s8Load();sideLoad();
+  const st0=save.s10stay||[],core=(save.s10&&save.s10.length?save.s10:['cmd',...Object.keys(save.heroes)]).filter(id=>id==='cmd'?!save.cmdDead:!!save.heroes[id]);
+  R={stage:10,s9:{lost:[],cmdDead:save.cmdDead?1:0,drained:save.s9Drained?1:0,core:[],stayers:[]},s10:{core,stay:st0.filter(id=>!!save.heroes[id]),att:[],def:[],tl:null},wave:1,en:[],bu:[],cr:[],pa:[],bolts:[],tx:[],cd:{},an:{},banner:null,dead:[],queue:[],kills:0,proj:[],sayQ:[]};
+  for(const id of core)setHp(id,maxHp(id));
+  markReach('10','core');save.ckpt={stage:'10',wave:'core'};persist();
+  const L=s10OpenList();if(skip==='nocine'){s10Bridge();return;}cineLoad(L);startIntro(s10Bridge,L);}
+const s10Cast=()=>{const n=R.s10.core.filter(s9Alive).length;return n>=7?'full':n>=2?'core':'solo';};
+function s10OpenList(){return[
+  sh5('s10_o1','s9_c3_'+s10Cast(),5.5,"A portal tore open in front of the core. The masked figure from the catwalk stepped out.",pushIn,{fx:(c,tt)=>{c.glow(.5,.35,.3,.3+.2*Math.sin(tt*3),'182,242,58');}}),
+  sh5('s10_o2','s9_r3',5,"Figure: \"You don't understand what you are meddling with, you pea-brained human.\"",pushIn),
+  sh5('s10_o3','s9_r3',5,"Figure: \"As I mentioned before, humanity's run is over. Now yield.\"",pushIn),
+  sh5('s10_o4','s9_r2',5,"Portals opened on both sides of the room. Rogue troops poured through. The squad was surrounded.",pullOut),
+  sh5('s10_o5','s9_c3_'+s10Cast(),5,"Then the long metal bridge to the core began to retract.",pullOut,{snd:()=>SND.explosion(.3),fx:(c,tt)=>{if(tt<.5)c.shake=3;}})];}
+
+/* ---------- the bridge choice ---------- */
+function s10Opts(){const N=R.s10,has=s10In,o=[];
+  if(['cmd','rook','nova'].some(has))o.push({label:'Abrasive action',sub:'Charge across the bridge',val:'abr'});
+  if(has('frost'))o.push({label:'Ice bridge',sub:'Freeze it in place',val:'ice'});
+  if(has('hex')&&!R.s9.drained)o.push({label:'Shielded hope',sub:'Shield and teleport',val:'shield'});
+  if(has('volt')&&N.core.filter(s9Alive).length>=3)o.push({label:'High voltage',sub:'Short out the bridge',val:'volt'});
+  if(has('bruno'))o.push({label:'Brute force',sub:'Hold the bridge',val:'brute'});
+  return o;}
+function s10Bridge(){const o=s10Opts();if(!o.length){s10Go('indec');return;}
+  s9Choice('THE BRIDGE IS RETRACTING',o,10,()=>'indec',s10Go,'Ten seconds. Choose an action.');}
+function s10Go(v){const N=R.s10,live=N.core.filter(s9Alive),has=s10In;let att=[],txt=[];
+  if(v==='abr'){att=['cmd','rook','nova'].filter(has);txt=[att.map(s9NM).join(', ')+" leapt onto the retracting bridge and charged the figure at the core.","The rest of the squad turned to hold off the troops."];}
+  else if(v==='ice'){att=['cmd','frost','volt','blaze'].filter(has);txt=["Frost fired at the bridge and froze it solid.",(has('cmd')?"The Commander: \"Move! Fast!\" ":"")+att.map(s9NM).join(', ')+" made it across."+(has('bruno')?" The ice buckled under Bruno; he leapt back to hold the line with the others.":"")];}
+  else if(v==='shield'){att=live.slice();N.tl=HORDE()?165:180;txt=["Hex threw up a massive shield and teleported the whole squad onto the bridge.","Hex: \"I can't hold this forever. Make it quick!\""];}
+  else if(v==='volt'){const others=live.filter(id=>id!=='volt');
+    s9Choice('WHO STAYS WITH VOLT?',others.map(id=>({id,label:s9NM(id),val:id})),10,()=>s9MostHp(others),g=>{att=others.filter(id=>id!==g);N.def=[g,'volt'];N.att=att;
+      s10Cine([["Volt went into overcharge and shorted out the bridge. It froze in place.",'xv5'],["The squad made the jump. "+s9NM(g)+" stayed back to protect a weakened Volt."]],()=>s10Fight());},'Volt will be too weak to fight.');return;}
+  else if(v==='brute'){const brace=has('cmd')?'cmd':has('blaze')?'blaze':null,keep=['bruno',brace,has('rook')?'rook':null].filter(Boolean);att=live.filter(id=>!keep.includes(id));
+    txt=["Bruno grabbed the rails of the retracting bridge and held it. The machine started to win."+(brace?" "+s9NM(brace)+" grabbed onto him.":""),
+      (att.length?att.map(s9NM).join(', ')+" jumped onto the bridge. ":"")+(has('rook')?"Rook was the last over. When Bruno"+(brace?" and "+s9NM(brace):"")+" started to slip toward the void, Rook leapt back for them.":"")];}
+  else{/* indecisive */const c=has('cmd'),b=has('bruno'),r=has('rook');
+    if(c&&b){att=['cmd'].concat(r?['rook']:[]);txt=["Nobody moved. Bruno smirked at the Commander, and threw him onto the bridge."].concat(r?["Rook sprinted at Bruno and vaulted off him to help the Commander."]:[]);}
+    else if(c&&!b){att=r?['rook']:['cmd'];txt=[r?"Nobody moved. Rook vaulted off the Commander's shoulders onto the bridge.":"Nobody moved, until the Commander jumped for the bridge himself."];}
+    else if(!c&&b&&r){att=['rook'];txt=["Nobody moved. Rook sprinted at Bruno and vaulted off him onto the bridge."];}
+    else{att=[];txt=["Nobody moved. The bridge pulled away into the dark."];}}
+  N.att=att.filter(s9Alive);N.def=live.filter(id=>!N.att.includes(id));
+  if(!N.att.length){s10Cine(txt.map(x=>[x]),()=>s10EndingC('bridge'));return;}
+  s10Cine(txt.map(x=>[x]),()=>s10Fight());}
+/* a run of simple cutscene shots: [[text, bg?],...] */
+function s10Cine(rows,done){const L=rows.map((r,i)=>sh5('s10_x'+i,r[1]||'s9_c3_'+s10Cast(),Math.max(3.6,Math.min(6.5,r[0].length/16)),r[0],i%2?pullOut:pushIn,r[2]||{}));cineLoad(L);startIntro(done,L);}
+
+/* ---------- the fight (angled top-down on the core platform) ---------- */
+const S10_R=430;
+function s10Dps(){return R.s10.att.filter(s9Alive).reduce((a,id)=>a+st(id).dmg*S9_W[id].d/S9_W[id].r*(id==='hex'&&R.s9.drained?.125:1),0);}
+function s10Fight(){const N=R.s10,n=N.att.length,H=HORDE()?1.25:1,D=s10Dps();
+  N.on=1;N.ph=1;N.x=0;N.y=260;N.en=[];N.shots=[];N.bolts=[];N.acid=[];N.puddles=[];N.portals=[];N.cd={};N.fx=[];N.poison={};N.cam={x:0,y:80};N.stick=null;N.aim=null;
+  N.boss={x:0,y:-170,hp:Math.round(D*10*H),max:Math.round(D*10*H),gun:1.4,mv:0,flash:0};
+  R.banner={txt:N.tl?'BEAT THEM BEFORE THE SHIELD FAILS':'TAKE THE CORE',t:2.6,col:'#ffc53d'};state='s10';ui();last=performance.now();}
+function s10Members(){const N=R.s10;return N.att.filter(s9Alive).map((id,i)=>({id,x:N.x+(i%2?1:-1)*Math.ceil(i/2)*30,y:N.y+(i?14:0)}));}
+function s10Hurt(id,d){if(!s9Alive(id))return;const hp=s9Hp(id)-d*(HORDE()?1.15:1);setHp(id,hp);R.s10.hurt=.18;SND.hurt(0);
+  if(hp<=0){s9Kill(id,'core');R.banner={txt:s9NM(id).toUpperCase()+' HAS FALLEN',t:2.4,col:'#ff4d5e'};SND.heroDown&&SND.heroDown();}}
+function s10Update(dt){const N=R.s10,B=N.boss,H=HORDE();t+=dt;if(R.banner){R.banner.t-=dt;if(R.banner.t<=0)R.banner=null;}if(N.hurt>0)N.hurt-=dt;
+  N.att=N.att.filter(s9Alive);if(!N.att.length){N.on=0;s10EndingC('wiped');return;}
+  /* the shield's clock */
+  if(N.tl!=null){N.tl-=dt;if(N.tl<=0){N.tl=null;s10PeelBack();return;}}
+  /* moving */
+  const s=N.stick;if(s&&(s.dx||s.dy)){const m=Math.min(1,Math.hypot(s.dx,s.dy)/40),l=Math.hypot(s.dx,s.dy)||1;N.x+=s.dx/l*150*m*dt;N.y+=s.dy/l*150*m*dt;if(Math.abs(s.dx)>4)N.face=Math.sign(s.dx);}
+  const d0=Math.hypot(N.x,N.y);if(d0>S10_R-40){N.x*=(S10_R-40)/d0;N.y*=(S10_R-40)/d0;}
+  if(N.aim&&Math.abs(N.aim.dx)>4)N.face=Math.sign(N.aim.dx);
+  const pos=s10Members();
+  /* poison from acid */
+  for(const id in N.poison){N.poison[id]-=dt;if(N.poison[id]>0)s10Hurt(id,(H?6:5)*dt);else delete N.poison[id];}
+  for(const p of N.puddles){p.t-=dt;for(const m of pos)if(Math.hypot(m.x-p.x,(m.y-p.y)*1.4)<p.r)N.poison[m.id]=4;}N.puddles=N.puddles.filter(p=>p.t>0);
+  /* the boss */
+  if(B&&!B.dead){if(B.flash>0)B.flash-=dt;B.mv+=dt;const tx=Math.sin(B.mv*.6)*(N.ph===1?220:160),ty=-170+Math.sin(B.mv*.9)*60;B.x+=(tx-B.x)*Math.min(1,dt*1.5);B.y+=(ty-B.y)*Math.min(1,dt*1.5);
+    const tgt=()=>pos[Math.floor(Math.random()*pos.length)];
+    B.gun-=dt;if(B.gun<=0&&pos.length){
+      if(N.ph===1){B.gun=1.3;const m=tgt();s10Bolt(B.x,B.y-60,m.x,m.y-30,320,H?14:12,'#ff6a2b');SND.shot('rifle',0);}
+      else{B.gun=3.6;B.burst=6;B.bt=0;}}
+    if(B.burst>0){B.bt-=dt;if(B.bt<=0){B.bt=.13;B.burst--;const m=tgt();if(m){const side=B.burst%2?-1:1;s10Bolt(B.x+side*34,B.y-80,m.x+(Math.random()-.5)*30,m.y-30,340,H?8:7,'#b6f23a');SND.shot('zap',0);}}}
+    if(N.ph===2){B.spit=(B.spit||4)-dt;if(B.spit<=0&&pos.length){B.spit=5.5;const m=tgt();N.acid.push({x0:B.x,y0:B.y-100,x1:m.x,y1:m.y,t:0,T:.9});SND.groan&&SND.groan(0,.6);}
+      B.port=(B.port||6)-dt;if(B.port<=0){B.port=H?10:12;const a=Math.random()*6.283;N.portals.push({x:Math.cos(a)*(S10_R-60),y:Math.sin(a)*(S10_R-60)*.9,t:0,n:H?4:3});SND.explosion(.2);}}}
+  /* acid in flight */
+  for(const a of N.acid){a.t+=dt;if(a.t>=a.T&&!a.done){a.done=1;N.puddles.push({x:a.x1,y:a.y1,r:64,t:5});}}N.acid=N.acid.filter(a=>!a.done);
+  /* portals spill rogue agents */
+  for(const p of N.portals){p.t+=dt;if(p.n>0&&p.t>.6+(3-p.n)*.5){p.n--;N.en.push({ty:'rogue',x:p.x,y:p.y,hp:H?190:150,max:H?190:150,spd:70,gun:1.5+Math.random(),dead:0,dt:0,wob:Math.random()*6,face:1});}}N.portals=N.portals.filter(p=>p.t<4);
+  for(const e of N.en){if(e.dead){e.dt+=dt;continue;}if(e.flash>0)e.flash-=dt;const m=pos.slice().sort((a,b)=>Math.hypot(a.x-e.x,a.y-e.y)-Math.hypot(b.x-e.x,b.y-e.y))[0];if(!m)continue;
+    const dx=m.x-e.x,dy=m.y-e.y,d=Math.hypot(dx,dy);e.face=dx<0?-1:1;if(d>220){e.x+=dx/d*e.spd*dt;e.y+=dy/d*e.spd*dt;}
+    e.gun-=dt;if(e.gun<=0){e.gun=2+Math.random()*.8;s10Bolt(e.x,e.y-50,m.x,m.y-30,280,H?7:6,'#ff4d5e');SND.shot('rifle',0);}}
+  N.en=N.en.filter(e=>!e.dead||e.dt<1);
+  /* bolts */
+  for(const b of N.bolts){b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;for(const m of pos)if(b.life>0&&Math.hypot(b.x-m.x,(b.y-(m.y-30))*1.2)<20){b.life=0;s10Hurt(m.id,b.dmg);}}N.bolts=N.bolts.filter(b=>b.life>0);
+  /* your squad fires where you aim */
+  const A=N.aim;
+  for(const m of pos){const w=S9_W[m.id],k=m.id==='hex'&&R.s9.drained?.25:1;N.cd[m.id]=(N.cd[m.id]||0)-dt;if(N.cd[m.id]>0||!A||!(A.dx||A.dy))continue;
+    const ax=A.dx/(Math.hypot(A.dx,A.dy)||1),ay=A.dy/(Math.hypot(A.dx,A.dy)||1);let e=null,best=1e9;
+    const cands=N.en.filter(q=>!q.dead).concat(B&&!B.dead?[B]:[]);
+    for(const q of cands){const vx=q.x-m.x,vy=q.y-m.y,d=Math.hypot(vx,vy);if(d>w.rg*1.4||d<1)continue;const c=(vx*ax+vy*ay)/d;if(c<.88)continue;const sc=d*(2-c);if(sc<best){best=sc;e=q;}}
+    N.cd[m.id]=w.r*(m.id==='hex'&&R.s9.drained?2:1);const dmg=st(m.id).dmg*w.d*k,col=SIDE_W[m.id]?SIDE_W[m.id].col:'#ffd27a';SND.shot(SHOT_KIND&&SHOT_KIND[m.id]||'rifle',0);
+    if(!e){N.shots.push({x1:m.x,y1:m.y-30,x2:m.x+ax*w.rg,y2:m.y+ay*w.rg-30,t:.06,col});continue;}
+    N.shots.push({x1:m.x,y1:m.y-30,x2:e.x,y2:e.y-(e===B?(N.ph===1?60:110):40),t:.08,col});s10Hit(e,dmg);
+    if(w.ch){let cur=e;for(let k2=0;k2<2;k2++){const nx=cands.filter(q=>!q.dead&&q!==cur&&Math.hypot(q.x-cur.x,q.y-cur.y)<160)[0];if(!nx)break;N.shots.push({x1:cur.x,y1:cur.y-40,x2:nx.x,y2:nx.y-40,t:.1,col:'#cfe6ff'});s10Hit(nx,dmg*.6);cur=nx;}}}
+  for(const s2 of N.shots)s2.t-=dt;N.shots=N.shots.filter(s2=>s2.t>0);
+  const bx=B&&!B.dead?B.x:0,by=B&&!B.dead?B.y:-170;N.cam.x+=((N.x+bx)/2-N.cam.x)*Math.min(1,dt*3);N.cam.y+=((N.y*.55+by*.45-30)-N.cam.y)*Math.min(1,dt*3);}
+function s10Bolt(x,y,tx,ty,sp,dmg,col){const d=Math.hypot(tx-x,ty-y)||1;R.s10.bolts.push({x,y,vx:(tx-x)/d*sp,vy:(ty-y)/d*sp,dmg,col,life:2.4});}
+function s10Hit(e,d){const N=R.s10;if(e.dead)return;e.hp-=d;e.flash=.08;
+  if(e!==N.boss){if(e.hp<=0){e.dead=1;e.dt=0;save.gold+=25;SND.die('grunt',0);}return;}
+  if(e.hp<=0){e.hp=0;if(N.ph===1){N.ph=0;e.dead=1;N.on=0;N.en.forEach(q=>{q.dead=1;q.dt=1;});N.bolts=[];
+      const L=[sh5('s10_r1','s9_r3',4.5,"The figure staggered back against the core, and started to laugh. Manically.",pushIn,{snd:()=>SND.groan(0,.5)}),
+        sh5('s10_r2','s9_r3',3.6,"Figure: \"STUPID HUMANS!\"",pushIn,{fx:(c,tt)=>{if(tt<.4)c.shake=5;}}),
+        sh5('s10_r3','s8_g1',6,"He tore away his human skin. Underneath stood nine feet of alien, a face made for nightmares. Nor'flak the Seeker.",pullOut,{snd:()=>SND.explosion(.5),fx:(c,tt)=>{c.glow(.5,.4,.4,.35,'182,242,58');}})];
+      cineLoad(L);startIntro(()=>{const H=HORDE()?1.25:1,D=s10Dps();N.ph=2;N.on=1;N.boss={x:0,y:-170,hp:Math.round(D*38*H),max:Math.round(D*38*H),gun:2,mv:0,flash:0,spit:3,port:4};
+        R.banner={txt:"NOR'FLAK THE SEEKER",t:2.6,col:'#b6f23a'};state='s10';ui();last=performance.now();},L);}
+    else{e.dead=1;N.on=0;N.bolts=[];N.en.forEach(q=>{q.dead=1;q.dt=1;});SND.waveClear();save.gold+=2500;
+      const L=[sh5('s10_k1','s8_g1',5.5,"Nor'flak crashed to the platform and didn't get up. Behind him, the core sputtered and sparked.",pushIn,{snd:()=>SND.explosion(.8),fx:(c,tt)=>{if(tt<.6)c.shake=6;}}),
+        sh5('s10_k2','s9_c3_'+s10Cast(),5.5,"The fight had wrecked the distribution system. It would only launch by hand, from inside. Whoever stayed wouldn't walk out.",pullOut)];
+      cineLoad(L);startIntro(s10Sacrifice,L);}}}
+function s10PeelBack(){const N=R.s10,att=N.att.filter(s9Alive);
+  if(att.length<=2){N.on=0;const L=[sh5('s10_t1','s9_s_hex',4.5,"Hex's shield flickered, and failed.",pushIn,{fx:(c,tt)=>{if(tt%0.5<.1)c.flash(.15);}})];cineLoad(L);startIntro(()=>s10EndingC('timeout'),L);return;}
+  const pick=(n,done)=>{const a=N.att.filter(s9Alive);s9Choice('THE SHIELD IS FAILING · WHO PEELS BACK? ('+n+' of 2)',a.map(id=>({id,label:s9NM(id),val:id})),10,()=>a[a.length-1],id=>{N.att=N.att.filter(x=>x!==id);N.def.push(id);if(n<2)pick(n+1,done);else done();},'They go back to hold off the troops.');};
+  pick(1,()=>{R.banner={txt:'THE SHIELD IS DOWN · KEEP FIGHTING',t:2.6,col:'#ffc53d'};state='s10';ui();last=performance.now();});}
+
+/* drawing */
+function s10Draw(){const N=R.s10,c=N.cam,YS=.72,Z=.66,X=x=>(x-c.x),Y=y=>(y-c.y)*YS;
+  ctx.fillStyle='#07060b';ctx.fillRect(0,0,WW,WH);ctx.save();ctx.translate(WW/2,WH*.62);ctx.scale(Z,Z);
+  /* the void and the platform */
+  for(let i=0;i<40;i++){const sx=(hash3(i,1,10)*WW*1.4-c.x*.2)%WW-WW/2/Z,sy=(hash3(i,2,10)*WH)/Z-WH*.62/Z;ctx.fillStyle='rgba(182,242,58,'+(.05+.08*hash3(i,3,10))+')';ctx.fillRect(sx,sy,2,2);}
+  const fl=s9I('floor');ctx.save();ctx.beginPath();ctx.ellipse(X(0),Y(0),S10_R,S10_R*YS,0,0,6.283);ctx.clip();
+  if(fl){if(!S9_PAT.v)S9_PAT.v=ctx.createPattern(fl,'repeat');const k=200/fl.width;S9_PAT.v.setTransform(new DOMMatrix().translate(X(0),Y(0)).scale(k,k*YS));ctx.fillStyle=S9_PAT.v;}else ctx.fillStyle='#2a2433';
+  ctx.fillRect(X(-S10_R),Y(-S10_R),S10_R*2,S10_R*2*YS);ctx.restore();
+  ctx.strokeStyle='#ffc53d';ctx.lineWidth=3;ctx.setLineDash([18,12]);ctx.beginPath();ctx.ellipse(X(0),Y(0),S10_R,S10_R*YS,0,0,6.283);ctx.stroke();ctx.setLineDash([]);
+  /* the core column */
+  const cx=X(0),cy=Y(-330),pu=.5+.5*Math.sin(t*2),top=-WH*.62/Z/YS-20;const g=ctx.createLinearGradient(cx-50,0,cx+50,0);g.addColorStop(0,'#1a3a10');g.addColorStop(.5,'rgba(182,242,58,'+(.7+.3*pu)+')');g.addColorStop(1,'#1a3a10');
+  ctx.fillStyle=g;ctx.fillRect(cx-44,top,88,cy-top);ctx.strokeStyle='#4a4058';ctx.lineWidth=4;ctx.strokeRect(cx-44,top,88,cy-top);ctx.fillStyle='#3a3342';ctx.beginPath();ctx.ellipse(cx,cy,64,22,0,0,6.283);ctx.fill();
+  /* puddles, portals */
+  for(const p of N.puddles){ctx.fillStyle='rgba(120,220,40,'+Math.min(.55,p.t*.2)+')';ctx.beginPath();ctx.ellipse(X(p.x),Y(p.y),p.r,p.r*YS*.8,0,0,6.283);ctx.fill();}
+  for(const p of N.portals){const a=Math.min(1,p.t*2,(4-p.t));ctx.strokeStyle='rgba(255,106,43,'+a+')';ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(X(p.x),Y(p.y)-40,26+6*Math.sin(t*8),50,0,0,6.283);ctx.stroke();ctx.fillStyle='rgba(20,8,12,'+a*.8+')';ctx.fill();}
+  const items=[];const B=N.boss;
+  if(B&&!B.dead)items.push({y:B.y,f:()=>{const x=X(B.x),y=Y(B.y),h=N.ph===1?120:210;ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(x,y,N.ph===1?22:44,8,0,0,6.283);ctx.fill();
+      if(N.ph===2&&s9I('nf')){s10Nor(x,y,h);}else{if(!s9Spr('rogue',B.burst>0||B.gun<.3?'shoot':'walk',Math.floor(t*8),x,y,h,N.x<B.x,1)){ctx.fillStyle='#3a2a40';ctx.fillRect(x-20,y-h,40,h);}
+        if(N.ph===2){ctx.globalCompositeOperation='source-atop';}ctx.globalCompositeOperation='source-over';
+        if(N.ph===2){ctx.fillStyle='rgba(120,220,40,.25)';ctx.beginPath();ctx.ellipse(x,y-h*.5,h*.28,h*.52,0,0,6.283);ctx.fill();ctx.fillStyle='#b6f23a';ctx.shadowColor='#b6f23a';ctx.shadowBlur=10;ctx.fillRect(x-9,y-h*.88,6,4);ctx.fillRect(x+4,y-h*.88,6,4);ctx.shadowBlur=0;}}
+      if(B.flash>0){ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.ellipse(x,y-h*.5,h*.25,h*.45,0,0,6.283);ctx.fill();}}});
+  for(const e of N.en)items.push({y:e.y,f:()=>{const x=X(e.x),y=Y(e.y);if(!s9Spr('rogue',e.dead?'death':e.gun<.3?'shoot':'walk',e.dead?Math.min(5,Math.floor(e.dt*8)):Math.floor(t*9+e.wob),x,y,92,e.face<0,e.dead?Math.max(0,1-e.dt):1)){ctx.fillStyle='#3a2a40';ctx.fillRect(x-10,y-80,20,80);}
+      if(e.flash>0&&!e.dead){ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.arc(x,y-46,18,0,6.283);ctx.fill();}}});
+  const pos=s10Members(),mv=N.stick&&(N.stick.dx||N.stick.dy);
+  for(const m of pos)items.push({y:m.y,f:()=>{const x=X(m.x),y=Y(m.y);ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(x,y,16,5,0,0,6.283);ctx.fill();
+      if(!s7SideSpr(m.id,mv?'run':N.aim?'shoot':'idle',Math.floor(t*(mv?11:6))+m.id.length,x,y,m.id==='bruno'?84:76,(N.face||1)<0)){ctx.fillStyle=m.id==='cmd'?'#ffc53d':HEROES[m.id].color;ctx.fillRect(x-9,y-60,18,60);}
+      if(N.poison[m.id]){ctx.fillStyle='rgba(120,220,40,.35)';ctx.beginPath();ctx.arc(x,y-40,22,0,6.283);ctx.fill();}}});
+  items.sort((a,b)=>a.y-b.y).forEach(i=>i.f());
+  for(const a of N.acid){const k=a.t/a.T,x=a.x0+(a.x1-a.x0)*k,y=a.y0+(a.y1-a.y0)*k-Math.sin(k*Math.PI)*120;ctx.fillStyle='#8fe23a';ctx.beginPath();ctx.arc(X(x),Y(y),9,0,6.283);ctx.fill();}
+  for(const b of N.bolts){ctx.strokeStyle=b.col;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(X(b.x),Y(b.y));ctx.lineTo(X(b.x-b.vx*.04),Y(b.y-b.vy*.04));ctx.stroke();}
+  for(const s2 of N.shots){ctx.strokeStyle=s2.col;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(s2.x1),Y(s2.y1));ctx.lineTo(X(s2.x2),Y(s2.y2));ctx.stroke();}
+  ctx.restore();if(N.hurt>0){ctx.fillStyle='rgba(255,40,60,'+N.hurt+')';ctx.fillRect(0,0,WW,WH);}
+  s10HUD();}
+function s10Nor(x,y,h){const im=s9I('nf');if(!im)return;const k=h/im.height;ctx.drawImage(im,x-im.width*k/2,y-h,im.width*k,h);}
+function s10HUD(){const N=R.s10,B=N.boss;
+  /* party */
+  let px=8;for(const id of N.att.filter(s9Alive)){if(porReady(id))ctx.drawImage(POR[id],px,8,36,36);else{ctx.fillStyle=id==='cmd'?'#ffc53d':HEROES[id].color;ctx.fillRect(px,8,36,36);}
+    const f=Math.max(0,s9Hp(id)/maxHp(id));ctx.fillStyle='#2a1f33';ctx.fillRect(px,46,36,5);ctx.fillStyle=f<.3?'#ff4d5e':N.poison[id]?'#8fe23a':'#5ee08a';ctx.fillRect(px,46,36*f,5);px+=40;}
+  /* boss bar */
+  if(B&&!B.dead){const w=Math.min(420,WW-320),bx=WW/2-w/2;ctx.fillStyle='#0d1016cc';ctx.fillRect(bx-4,6,w+8,30);ctx.fillStyle='#2a1f33';ctx.fillRect(bx,22,w,10);ctx.fillStyle=N.ph===2?'#b6f23a':'#ff6a2b';ctx.fillRect(bx,22,w*B.hp/B.max,10);
+    ctx.fillStyle='#efe6dc';ctx.font='10px Bungee, Impact, sans-serif';ctx.textAlign='center';ctx.fillText(N.ph===2?"NOR'FLAK THE SEEKER":'THE MASKED FIGURE',WW/2,18);}
+  if(N.tl!=null){ctx.fillStyle=N.tl<30&&t%1<.5?'#ff4d5e':'#cfa8ff';ctx.font='13px Bungee, Impact, sans-serif';ctx.textAlign='center';ctx.fillText('SHIELD · '+fmtClock(Math.max(0,N.tl)),WW/2,56);}
+  ctx.fillStyle='#0d1016cc';ctx.beginPath();ctx.arc(WW-24,22,18,0,6.283);ctx.fill();ctx.fillStyle='#efe6dc';ctx.font='11px Bungee, Impact, sans-serif';ctx.textAlign='center';ctx.fillText('II',WW-24,26);
+  const stk=(s,col)=>{const m=Math.hypot(s.dx,s.dy*.72)||1,r=Math.min(40,m),k=r/m;ctx.strokeStyle=col.replace('A','.5');ctx.lineWidth=2;ctx.beginPath();ctx.arc(s.x0,s.y0,40,0,6.283);ctx.stroke();ctx.fillStyle=col.replace('A','.65');ctx.beginPath();ctx.arc(s.x0+s.dx*k,s.y0+s.dy*.72*k,14,0,6.283);ctx.fill();};
+  if(N.stick)stk(N.stick,'rgba(255,197,61,A)');if(N.aim)stk(N.aim,'rgba(255,77,94,A)');
+  if(!N.stick&&!N.aim){ctx.fillStyle='#cfc6b8';ctx.font='10px Bungee, Impact, sans-serif';ctx.textAlign='left';ctx.fillText('LEFT SIDE: DRAG TO MOVE',14,WH-14);ctx.textAlign='right';ctx.fillText('RIGHT SIDE: DRAG TO AIM AND FIRE',WW-14,WH-14);}
+  if(R.banner){const b=R.banner;ctx.globalAlpha=Math.min(1,b.t*2);ctx.fillStyle='#0d1016cc';ctx.fillRect(0,130,WW,36);ctx.fillStyle=b.col||'#ffc53d';ctx.font='15px Bungee, Impact, sans-serif';ctx.textAlign='center';ctx.fillText(b.txt,WW/2,154);ctx.globalAlpha=1;}}
+function s10Down(e){const N=R.s10,rc=cv.getBoundingClientRect(),x=(e.clientX-rc.left-ox)/scale,y=(e.clientY-rc.top-oy)/scale;try{cv.setPointerCapture(e.pointerId);}catch(_){}
+  if(Math.hypot(x-(WW-24),y-22)<26){R.pst='s10';state='pause';ui();return;}
+  if(x>WW/2)N.aim={x0:x,y0:y,dx:0,dy:0,pid:e.pointerId};else N.stick={x0:x,y0:y,dx:0,dy:0,pid:e.pointerId};}
+function s10Move(e){const N=R.s10,rc=cv.getBoundingClientRect(),x=(e.clientX-rc.left-ox)/scale,y=(e.clientY-rc.top-oy)/scale;
+  if(N.aim&&N.aim.pid===e.pointerId){N.aim.dx=x-N.aim.x0;N.aim.dy=(y-N.aim.y0)/.72;return;}if(N.stick&&N.stick.pid===e.pointerId){N.stick.dx=x-N.stick.x0;N.stick.dy=(y-N.stick.y0)/.72;}}
+function s10Up(e){if(!(R&&R.s10))return;const N=R.s10,id=e&&e.pointerId;if(N.aim&&(id==null||N.aim.pid===id))N.aim=null;if(N.stick&&(id==null||N.stick.pid===id))N.stick=null;}
+
+/* ---------- the sacrifice and the endings ---------- */
+function s10Sacrifice(){const N=R.s10,pool=N.att.concat(N.def).filter(s9Alive).filter((v,i,a)=>a.indexOf(v)===i);N.pool=pool;
+  if(pool.length===1&&pool[0]==='cmd'){s10Secret();return;}
+  if(pool.length===1){const id=pool[0];s10Cine([["Only "+s9NM(id)+" was left to start the launch.",'s9_c3_solo'],["The countdown ran out with "+s9NM(id)+" still at the controls."]],()=>{s9Kill(id,'sacrifice');s10Blast(()=>s10Beach('B'));});return;}
+  s9Choice('WHO STAYS TO LAUNCH IT?',pool.map(id=>({id,label:s9NM(id),val:id})),null,null,s10Sac,'Whoever stays will not walk out.');}
+function s10Sac(id){const N=R.s10,pool=N.pool,total=Object.keys(save.heroes).length+(s9Alive('cmd')?1:0),letter=total>=8?'A':'B';N.letter=letter;
+  let rows=[],dead=[id];
+  if(id==='cmd'){const sub=S10_SUB.find(h=>pool.includes(h));dead=[sub];rows.push(["The Commander stepped toward the controls. "+s9NM(sub)+" stepped in front of him.",'s9_c3_core'],[s9NM(sub)+": \"Not you, Commander. They need you out there.\""]);
+    if(sub==='bruno'&&pool.includes('blaze'))rows.push(["Blaze tried to go with him. They held her back."]);id=sub;}
+  else if(id==='blaze'){rows.push(["Blaze lit a wall of fire between herself and the squad. Nobody could reach her.",'xf3']);if(pool.includes('bruno')){rows.push(["Bruno wouldn't accept it. He walked straight through the fire to stand with her."]);dead.push('bruno');}}
+  else if(id==='bruno'){rows.push(["Bruno cracked his knuckles and walked to the controls."]);if(pool.includes('blaze'))rows.push(["Blaze tried to go with him. They held her back."]);}
+  else rows.push([s9NM(id)+" stepped up to the controls. Nobody could talk them out of it."]);
+  rows.push(["The rest of the squad ran for the shore."]);
+  s10Cine(rows,()=>{for(const d of dead)s9Kill(d,'sacrifice');s10Blast(()=>s10Beach(letter));});}
+function s10Blast(done){const L=[sh5('s10_b1','s9_c3_solo',4.5,"The countdown reached zero.",pushIn,{fx:(c,tt)=>{c.glow(.5,.4,.4,.3+.3*Math.min(1,tt/3),'182,242,58');if(tt>3.6)c.flash(Math.min(1,(tt-3.6)*1.5));}}),
+  sh5('s10_b2','s8_g1',5,"The lab went up in a magnificent blast. The cure rolled out across the island, and beyond.",pullOut,{snd:()=>SND.explosion(1),fx:(c,tt)=>{if(tt<1)c.shake=8;}}),
+  sh5('s10_b3','s8_e1_full',5.5,"Everywhere, the dead went still. Just bodies again. The world started to heal.",pullOut)];cineLoad(L);startIntro(done,L);}
+function s10Secret(){const L=[sh5('s10_s1','s9_c3_solo',5.5,"The Commander watched the countdown alone. This was it. He closed his eyes.",pushIn,{fx:(c,tt)=>{if(tt>4.4)c.flash(Math.min(1,(tt-4.4)*1.5));}}),
+  sh5('s10_s2','s8_g1',5,"The core erupted. The lab went up in a magnificent blast, and the world started to heal. The dead went still.",pullOut,{snd:()=>SND.explosion(1),fx:(c,tt)=>{if(tt<1)c.shake=8;}}),
+  ...s10Small()];cineLoad(L);startIntro(()=>s10End('S'),L);}
+function s10Small(){return[sh5('s10_m1','s8_i1',5,"White. Then the Commander opened his eyes, standing aboard an alien ship. A small one.",pushIn,{fx:(c,tt)=>{c.flash(Math.max(0,1-tt*1.2));}}),
+  sh5('s10_m2','s8_i1',5,"A couple of alien warriors stood around him. One stepped forward: \"Commander? We need your help.\"",pullOut)];}
+function s10Beach(letter){const N=R.s10,left=s9Squad().concat(N.stay.filter(id=>s9Alive(id)&&!s9Squad().includes(id)));
+  if(!left.length){const L=[sh5('s10_n1','s8_e1_full',5,"There was nobody left on the shore to see it. But the world was healing.",pullOut)];cineLoad(L);startIntro(()=>s10End('B'),L);return;}
+  if(letter==='A'){const L=[sh5('s10_a1','s8_e1_full',5.5,"The squad stood on the beach and watched the world start to heal.",pushIn),
+      sh5('s10_a2','s8_i1',5,"A massive alien ship slid over them. A tractor beam hit one of the team. They grabbed each other, and all got pulled up together.",pullOut,{fx:(c,tt)=>{c.glow(.5,.3,.5,.4,'120,190,255');}}),
+      sh5('s10_a3','s8_g2',5,"They came up ready. They shot their way through the ship, looking for a way off.",pushIn,{snd:()=>SND.shot('rifle',0)}),
+      sh5('s10_a4','s8_i1',4.5,"A strange transmission cut in: \"Head for the hatch.\"",pullOut),
+      sh5('s10_a5','s8_i1',5,"A small alien ship waited at the hatch. The team jumped aboard and fled with it.",pushIn),
+      sh5('s10_a6','s8_i1',5.5,"Alien: \"We need you. All of you. It is of the utmost importance, for the whole galaxy.\"",pullOut)];cineLoad(L);startIntro(()=>s10End('A'),L);return;}
+  const cmd=s9Alive('cmd');
+  const L=[sh5('s10_e1','s8_e1_'+(left.length>=6?'core':'solo'),5.5,"The squad made it to the beach and looked out. The world was healing.",pushIn),
+    sh5('s10_e2','s8_i1',5,"Then the giant alien ship appeared overhead, and began beaming them up, one after another.",pullOut,{fx:(c,tt)=>{c.glow(.5,.3,.5,.4,'120,190,255');}}),
+    ...(cmd?[sh5('s10_e3','s8_g2',5,"The Commander dodged and ran. The beam missed. And missed again.",pushIn),
+      sh5('s10_e4','s8_i1',5,"A smaller alien ship cut between the big one and the Commander, and beamed him aboard.",pullOut),...s10Small()]:[])];
+  cineLoad(L);startIntro(()=>s10End('B'),L);}
+function s10EndingC(why){const L=[sh5('s10_c1','s9_d2',5,"The rogue troops closed in. The squad was subdued.",pushIn,{fx:(c,tt)=>{c.dim(Math.max(0,(tt-3.8)*.9));}}),
+  sh5('s10_c2','s9_d5',5,"They were taken from the core to somewhere else entirely. An alien facility.",pullOut),
+  s9Blk("But they won't stay down... for long.",3.4),
+  sh5('s10_c3','s8_i1',5.5,"They broke out, and found they were in space.",pullOut)];
+  for(const id of s9Squad())if(R.s10.core.includes(id)){save.sequel=save.sequel||[];if(!save.sequel.includes(id))save.sequel.push(id);}
+  cineLoad(L);startIntro(()=>s10End('C',why),L);}
+function s10End(letter,why){save.s10Done=1;save.cleared=Math.max(save.cleared||0,10);s9TheEnd(letter,why||'core');}
 
 /* survivors who vanish in green light during wave 1 */
 const F_LINES=[['rook',"Boss... where'd the medic go?",'cmd',"Where'd the medic go?"],['cmd',"Keep them close! Nobody wanders off!"],['rook',"They're not wandering. They're disappearing.",'cmd',"They're not wandering off. They're vanishing."],['cmd',"Something's in these woods with us."],['rook',"That's all of them. We're alone out here.",'cmd',"That's all of them. I'm alone out here."]];
@@ -1504,29 +1727,31 @@ const BOARDS=[
  {k:'6',name:'Stage 6 · The Drive',waves:['start','hwy','city'],heroes:()=>['rook','hex','volt','bruno','blaze']},
  {k:'7',name:'Stage 7 · Nova\'s Watch',waves:['start','roof','rescue'],heroes:w=>w==='rescue'?['rook','hex','volt','bruno','blaze','frost']:['rook','hex','volt','bruno','blaze']},
  {k:'8',name:'Stage 8 · The Island',waves:[1,2,3],heroes:()=>['rook','hex','volt','bruno','blaze','frost','nova']},
- {k:'9',name:'Stage 9 · The Lab',waves:['wall','rooms','corridor'],heroes:()=>['rook','hex','volt','bruno','blaze','frost','nova']}];
+ {k:'9',name:'Stage 9 · The Lab',waves:['wall','rooms','corridor'],heroes:()=>['rook','hex','volt','bruno','blaze','frost','nova']},
+ {k:'10',name:'Stage 10 · The Core',waves:['core'],heroes:()=>['rook','hex','volt','bruno','blaze','frost','nova']}];
 const S9_ORDER=['wall','rooms','corridor'];
 let LSEL=null,LOADSEL=null;
-function reachOf(k){if(k==='9')return Math.max((save.reach&&save.reach['9'])||0,save.s8Done||(save.reach&&save.reach['8']>=4)?1:0);if(k==='8')return Math.max((save.reach&&save.reach['8'])||0,save.s7Done||(save.reach&&save.reach['7']>=2)?1:0);if(k==='7')return (save.reach&&save.reach['7'])||(save.s7Done?2:0);if(k==='6')return (save.reach&&save.reach['6'])||(save.s6Done?3:0);if(k==='5')return (save.reach&&save.reach['5'])||(save.s5Done?3:0);if(k==='4a')return (save.reach&&save.reach['4a'])||(save.cfaDone?5:0);if(k==='4b')return (save.reach&&save.reach['4b'])||(save.cfbDone?4:0);const R0=(save.reach&&save.reach[k])||0,c=save.cleared||0;
+function reachOf(k){if(k==='10')return Math.max((save.reach&&save.reach['10'])||0,save.s9Done?1:0);if(k==='9')return Math.max((save.reach&&save.reach['9'])||0,save.s8Done||(save.reach&&save.reach['8']>=4)?1:0);if(k==='8')return Math.max((save.reach&&save.reach['8'])||0,save.s7Done||(save.reach&&save.reach['7']>=2)?1:0);if(k==='7')return (save.reach&&save.reach['7'])||(save.s7Done?2:0);if(k==='6')return (save.reach&&save.reach['6'])||(save.s6Done?3:0);if(k==='5')return (save.reach&&save.reach['5'])||(save.s5Done?3:0);if(k==='4a')return (save.reach&&save.reach['4a'])||(save.cfaDone?5:0);if(k==='4b')return (save.reach&&save.reach['4b'])||(save.cfbDone?4:0);const R0=(save.reach&&save.reach[k])||0,c=save.cleared||0;
   if(k==='1')return Math.max(R0,c>=1?5:Math.min(5,(save.best||0)+1),1);
   if(k==='2')return Math.max(R0,c>=1?1:0);
   if(k==='3')return Math.max(R0,c>=2&&save.route==='highway'?1:0,c>=3&&save.route==='highway'?3:0);
   if(k==='3f')return Math.max(R0,c>=2&&save.route==='backroad'?1:0,save.forestDone?4:0);return 0;}
 const reachEnd=()=>!!(save.reach&&save.reach['3e'])||((save.cleared||0)>=3&&save.route==='highway');
-const waveOpen=(k,w)=>k==='9'?reachOf('9')>S9_ORDER.indexOf(w):k==='8'?reachOf('8')>=+w:k==='7'?((save.reach&&save.reach['7'])||(save.s7Done?2:0))>S7_ORDER.indexOf(w):k==='6'?((save.reach&&save.reach['6'])||(save.s6Done?3:0))>S6_ORDER.indexOf(w):k==='5'?((save.reach&&save.reach['5'])||(save.s5Done?3:0))>S5_ORDER.indexOf(w):k==='4a'?((save.reach&&save.reach['4a'])||0)>CFA_ORDER.indexOf(w):k==='4b'?((save.reach&&save.reach['4b'])||0)>CF_ORDER.indexOf(w):w==='end'?(k==='3f'?!!(save.reach&&save.reach['3fe'])||!!save.forestDone:reachEnd()):reachOf(k)>=w;
-function markReach(k,w){save.reach=save.reach||{};if(k==='9'){save.reach['9']=Math.max(save.reach['9']||0,S9_ORDER.indexOf(w)+1);return;}if(k==='8'){save.reach['8']=Math.max(save.reach['8']||0,+w||1);return;}if(k==='7'){save.reach['7']=Math.max(save.reach['7']||0,S7_ORDER.indexOf(w)+1);return;}if(k==='6'){save.reach['6']=Math.max(save.reach['6']||0,S6_ORDER.indexOf(w)+1);return;}if(k==='5'){save.reach['5']=Math.max(save.reach['5']||0,S5_ORDER.indexOf(w)+1);return;}if(k==='4a'){save.reach['4a']=Math.max(save.reach['4a']||0,CFA_ORDER.indexOf(w)+1);return;}if(k==='4b'){save.reach['4b']=Math.max(save.reach['4b']||0,CF_ORDER.indexOf(w)+1);return;}if(w==='end'){save.reach[k==='3f'?'3fe':'3e']=1;return;}save.reach[k]=Math.max(save.reach[k]||0,w);}
+const waveOpen=(k,w)=>k==='10'?reachOf('10')>0:k==='9'?reachOf('9')>S9_ORDER.indexOf(w):k==='8'?reachOf('8')>=+w:k==='7'?((save.reach&&save.reach['7'])||(save.s7Done?2:0))>S7_ORDER.indexOf(w):k==='6'?((save.reach&&save.reach['6'])||(save.s6Done?3:0))>S6_ORDER.indexOf(w):k==='5'?((save.reach&&save.reach['5'])||(save.s5Done?3:0))>S5_ORDER.indexOf(w):k==='4a'?((save.reach&&save.reach['4a'])||0)>CFA_ORDER.indexOf(w):k==='4b'?((save.reach&&save.reach['4b'])||0)>CF_ORDER.indexOf(w):w==='end'?(k==='3f'?!!(save.reach&&save.reach['3fe'])||!!save.forestDone:reachEnd()):reachOf(k)>=w;
+function markReach(k,w){save.reach=save.reach||{};if(k==='10'){save.reach['10']=1;return;}if(k==='9'){save.reach['9']=Math.max(save.reach['9']||0,S9_ORDER.indexOf(w)+1);return;}if(k==='8'){save.reach['8']=Math.max(save.reach['8']||0,+w||1);return;}if(k==='7'){save.reach['7']=Math.max(save.reach['7']||0,S7_ORDER.indexOf(w)+1);return;}if(k==='6'){save.reach['6']=Math.max(save.reach['6']||0,S6_ORDER.indexOf(w)+1);return;}if(k==='5'){save.reach['5']=Math.max(save.reach['5']||0,S5_ORDER.indexOf(w)+1);return;}if(k==='4a'){save.reach['4a']=Math.max(save.reach['4a']||0,CFA_ORDER.indexOf(w)+1);return;}if(k==='4b'){save.reach['4b']=Math.max(save.reach['4b']||0,CF_ORDER.indexOf(w)+1);return;}if(w==='end'){save.reach[k==='3f'?'3fe':'3e']=1;return;}save.reach[k]=Math.max(save.reach[k]||0,w);}
 function loadHTML(){const BUILD=(window.__VER||'artifact').slice(0,6);if(!LSEL){const b=BOARDS.find(b=>reachOf(b.k)>0)||BOARDS[0];LSEL={k:b.k,w:1,h:{bruno:1,rook:1,hex:1}};}
   let h=`<h2>Load</h2><div class="stripe"></div><p class="sub">Testing tool. Start any board you've reached, from any wave, with any squad that belongs there. Mode: ${HORDE()?'Horde':'Normal'}. Build ${BUILD}.</p>`;
   for(const b of BOARDS){const open=reachOf(b.k)>0,sel=LSEL.k===b.k;
     if(!open){h+=`<div class="card locked" style="grid-template-columns:1fr auto"><div class="cname">${b.name}<small>Not reached yet</small></div><div class="lv">LOCKED</div></div>`;continue;}
     h+=`<div class="card" style="grid-template-columns:1fr auto;cursor:pointer;${sel?'border-color:#ff6a2b':''}" data-act="lb" data-k="${b.k}"><div class="cname">${b.name}<small>${sel?'Selected':'Tap to choose'}</small></div><div class="lv">${sel?'●':''}</div></div>`;
     if(!sel)continue;
-    h+=`<h3>Start from</h3><div class="chips">${b.waves.map(w=>{const ok=waveOpen(b.k,w);return `<button class="chip ${LSEL.w===w?'on':''}" data-act="lw" data-w="${w}" ${ok?'':'disabled style="opacity:.35"'}>${b.k==='9'?(w==='wall'?'The wall':w==='rooms'?'The buttons':'The corridors'):b.k==='7'?(w==='start'?'The climb':w==='roof'?'The roof':'Nova\'s rescue'):w==='end'?'Ending':w==='f1'?'Floor 1':w==='f2'?'Floor 2':w==='f3'?'Floor 3':w==='f4'?'The hall':w==='vault'?'Containment':w==='start'?'Forest road':w==='hwy'?'Highway':w==='city'?'Mega City':w==='w1'?'Wave 1':w==='rit'?'The ritual':w==='post'?'Ranger station':b.waves.length>1?(b.k==='4b'?'Courtyard':'Wave '+w):'Start'}</button>`;}).join('')}</div>`;
+    h+=`<h3>Start from</h3><div class="chips">${b.waves.map(w=>{const ok=waveOpen(b.k,w);return `<button class="chip ${LSEL.w===w?'on':''}" data-act="lw" data-w="${w}" ${ok?'':'disabled style="opacity:.35"'}>${b.k==='10'?'The core':b.k==='9'?(w==='wall'?'The wall':w==='rooms'?'The buttons':'The corridors'):b.k==='7'?(w==='start'?'The climb':w==='roof'?'The roof':'Nova\'s rescue'):w==='end'?'Ending':w==='f1'?'Floor 1':w==='f2'?'Floor 2':w==='f3'?'Floor 3':w==='f4'?'The hall':w==='vault'?'Containment':w==='start'?'Forest road':w==='hwy'?'Highway':w==='city'?'Mega City':w==='w1'?'Wave 1':w==='rit'?'The ritual':w==='post'?'Ranger station':b.waves.length>1?(b.k==='4b'?'Courtyard':'Wave '+w):'Start'}</button>`;}).join('')}</div>`;
     if(b.route){const r=LSEL.route||save.route||'highway';h+=`<h3>Route taken</h3><div class="chips"><button class="chip ${r==='highway'?'on':''}" data-act="lr" data-r="highway">Town route</button><button class="chip ${r==='backroad'?'on':''}" data-act="lr" data-r="backroad">Forest route</button></div>`;}
     const hs=b.heroes(LSEL.w);
     h+=`<h3>Squad</h3><div class="chips"><button class="chip on" disabled>Commander</button>${hs.map(id=>`<button class="chip ${LSEL.h[id]?'on':''}" data-act="lh" data-id="${id}">${HEROES[id].name}</button>`).join('')}${hs.length?'':'<span class="sub">The Commander fights alone here.</span>'}</div>
     ${b.k==='8'?(()=>{const al=hs.filter(id=>LSEL.h[id]);LSEL.f=LSEL.f||{};for(const id in LSEL.f)if(!LSEL.h[id])delete LSEL.f[id];const nf=Object.keys(LSEL.f).filter(id=>LSEL.f[id]).length;
       return `<p class="sub" style="margin:6px 0 2px">Squad above is who's still alive (it picks the cutscene versions). The wave fights are 4 heroes including the Commander, so pick up to ${MAX_ACTIVE} of them to fight with him:</p><div class="chips">${al.map(id=>`<button class="chip ${LSEL.f[id]?'on':''}" data-act="lf" data-id="${id}" ${!LSEL.f[id]&&nf>=MAX_ACTIVE?'disabled style="opacity:.35"':''}>${HEROES[id].name}</button>`).join('')}${al.length?'':'<span class="sub">Nobody else alive: the Commander fights alone.</span>'}</div>`;})():''}
+    ${b.k==='10'?`<p class="sub" style="margin:6px 0 2px">Everyone picked reached the core with the Commander.</p><div class="chips"><button class="chip ${LSEL.dr?'on':''}" data-act="ldr">Hex is drained</button></div>`:''}
     ${b.k==='9'?`<p class="sub" style="margin:6px 0 2px">Everyone picked is alive for Stage 9.</p><div class="chips"><button class="chip ${LSEL.dr?'on':''}" data-act="ldr" ${LSEL.w==='wall'?'disabled style="opacity:.35"':''}>Hex is drained (she teleported them in)</button></div>`:''}
     <div class="btns"><button class="btn" data-act="lgo">Start</button></div>`;}
   return h+`<div class="btns"><button class="btn ghost" data-act="roster">Squad &amp; stats</button><button class="btn ghost" data-act="menu">Back</button></div>`;}
@@ -1545,6 +1770,7 @@ function loadGo(){const b=BOARDS.find(b=>b.k===LSEL.k),w=LSEL.w,pick=b.heroes(w)
   else if(b.k==='6'){s6Start(w,1);}
   else if(b.k==='7'){s7Start(w,1);}
   else if(b.k==='8'){s8Start(w,1);}
+  else if(b.k==='10'){for(const id of pick)if(!save.heroes[id]&&save.away&&save.away[id]){save.heroes[id]=save.away[id];delete save.away[id];}save.s10=['cmd',...pick.filter(id=>save.heroes[id])];save.s10stay=[];delete save.cmdDead;save.s9Drained=LSEL.dr?1:0;s10Start('core');}
   else if(b.k==='9'){s9Start(w,1);if(LSEL.dr&&w!=='wall'&&R.s9)R.s9.drained=1;}
   else if(b.k==='5'){save.route=LSEL.route||save.route||'highway';persist();s5Start(w);}
   else{startForest();if(w==='end'){R.wave=4;startForestEnd();}else if(w>1)startWaveF(w);}
@@ -4676,8 +4902,8 @@ function draw(){
 let last=performance.now();
 function loop(now){resizeCheck();
   const dt=Math.min(.033,(now-last)/1000);last=now;
-  if(state==='play')update(dt);else if(state==='blaze')blazeUpdate(dt);else if(state==='volt')vmgUpdate(dt);else if(state==='side')sideUpdate(dt);else if(state==='drive')s6Update(dt);else if(state==='snipe')s7Update(dt);else if(state==='s9ch')s9ChoiceTick(dt);else if(state==='s9volt')s9VoltUpdate(dt);else if(state==='s9r')s9RoomsUpdate(dt);else{t+=dt*.3;}
-  SND.setTrack(state==='intro'?'cine':(state==='play'||state==='blaze'||state==='volt'||state==='side'||state==='drive'||state==='snipe'||state==='s9r'||state==='s9volt'||state==='s9ch'||state==='pause'||state==='inter')?'combat':state==='over'?null:state==='win'?'title':'title');SND.setPause(state==='pause'||state==='inter');
+  if(state==='play')update(dt);else if(state==='blaze')blazeUpdate(dt);else if(state==='volt')vmgUpdate(dt);else if(state==='side')sideUpdate(dt);else if(state==='drive')s6Update(dt);else if(state==='snipe')s7Update(dt);else if(state==='s9ch')s9ChoiceTick(dt);else if(state==='s9volt')s9VoltUpdate(dt);else if(state==='s9r')s9RoomsUpdate(dt);else if(state==='s10')s10Update(dt);else{t+=dt*.3;}
+  SND.setTrack(state==='intro'?'cine':(state==='play'||state==='blaze'||state==='volt'||state==='side'||state==='drive'||state==='snipe'||state==='s9r'||state==='s10'||state==='s9volt'||state==='s9ch'||state==='pause'||state==='inter')?'combat':state==='over'?null:state==='win'?'title':'title');SND.setPause(state==='pause'||state==='inter');
   draw();requestAnimationFrame(loop);
 }
 function resize(){
@@ -4693,9 +4919,9 @@ let rsW=0,rsH=0;function resizeCheck(){const w=stage.clientWidth,h=stage.clientH
 
 /* ---------- INPUT ---------- */
 let drag=null,tap0=null;
-cv.addEventListener('pointerdown',e=>{if(state==='s9ch'){s9ChoiceDown(e);return;}if(state==='s9volt'){s9VoltTap();return;}if(state==='s9r'){s9RoomsDown(e);return;}if(state==='snipe'){s7Down(e);return;}if(state==='drive'){s6Down(e);return;}if(state==='side'){sideDown(e);return;}if(state==='volt'){vmgDown();try{cv.setPointerCapture(e.pointerId);}catch(_){}return;}if(state==='blaze'){const rc=cv.getBoundingClientRect();blazeTap((e.clientX-rc.left-ox)/scale);try{cv.setPointerCapture(e.pointerId);}catch(_){}return;}if(state!=='play'||(R&&R.cine))return;const rc=cv.getBoundingClientRect();if(tapJeep((e.clientX-rc.left-ox)/scale,(e.clientY-rc.top-oy)/scale))return;tap0={x:e.clientX,y:e.clientY,t:performance.now(),gx:(e.clientX-rc.left-ox)/scale,gy:(e.clientY-rc.top-oy)/scale};drag=e.clientX;cv.setPointerCapture(e.pointerId);});
-cv.addEventListener('pointermove',e=>{if(state==='s9r'){s9RoomsMove(e);return;}if(state==='snipe'){s7Move(e);return;}if(state==='drive'){s6Move(e);return;}if(state==='side'){sideMove(e);return;}if(state==='blaze'){const rc=cv.getBoundingClientRect();blazeAim((e.clientX-rc.left-ox)/scale);return;}if(drag===null)return;if(stunned('cmd')){drag=e.clientX;return;}SX+=(e.clientX-drag)/scale*1.25;drag=e.clientX;const l=sxLimit();SX=Math.max(-l,Math.min(l,SX));});
-const endDrag=()=>drag=null;cv.addEventListener('pointerup',e=>{if(tap0&&state==='play'&&Math.hypot(e.clientX-tap0.x,e.clientY-tap0.y)<14&&performance.now()-tap0.t<400)tapSuper(tap0.gx,tap0.gy);tap0=null;});cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointerup',e=>{if(state==='volt')vmgUp();if(R&&R.s6)s6Up(e);if(R&&R.s7)s7Up(e);});cv.addEventListener('pointercancel',e=>{if(R&&R.s6)s6Up(e);if(R&&R.s7)s7Up(e);});cv.addEventListener('pointercancel',()=>{if(state==='volt')vmgUp();});cv.addEventListener('pointerup',e=>{if(state==='blaze')blazeUp();if(state==='side')sideUp(e);if(state==='s9r')s9RoomsUp(e);});cv.addEventListener('pointercancel',e=>{if(state==='blaze')blazeUp();if(state==='side')sideUp(e);});cv.addEventListener('pointercancel',endDrag);
+cv.addEventListener('pointerdown',e=>{if(state==='s9ch'){s9ChoiceDown(e);return;}if(state==='s9volt'){s9VoltTap();return;}if(state==='s9r'){s9RoomsDown(e);return;}if(state==='s10'){s10Down(e);return;}if(state==='snipe'){s7Down(e);return;}if(state==='drive'){s6Down(e);return;}if(state==='side'){sideDown(e);return;}if(state==='volt'){vmgDown();try{cv.setPointerCapture(e.pointerId);}catch(_){}return;}if(state==='blaze'){const rc=cv.getBoundingClientRect();blazeTap((e.clientX-rc.left-ox)/scale);try{cv.setPointerCapture(e.pointerId);}catch(_){}return;}if(state!=='play'||(R&&R.cine))return;const rc=cv.getBoundingClientRect();if(tapJeep((e.clientX-rc.left-ox)/scale,(e.clientY-rc.top-oy)/scale))return;tap0={x:e.clientX,y:e.clientY,t:performance.now(),gx:(e.clientX-rc.left-ox)/scale,gy:(e.clientY-rc.top-oy)/scale};drag=e.clientX;cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(state==='s9r'){s9RoomsMove(e);return;}if(state==='s10'){s10Move(e);return;}if(state==='snipe'){s7Move(e);return;}if(state==='drive'){s6Move(e);return;}if(state==='side'){sideMove(e);return;}if(state==='blaze'){const rc=cv.getBoundingClientRect();blazeAim((e.clientX-rc.left-ox)/scale);return;}if(drag===null)return;if(stunned('cmd')){drag=e.clientX;return;}SX+=(e.clientX-drag)/scale*1.25;drag=e.clientX;const l=sxLimit();SX=Math.max(-l,Math.min(l,SX));});
+const endDrag=()=>drag=null;cv.addEventListener('pointerup',e=>{if(tap0&&state==='play'&&Math.hypot(e.clientX-tap0.x,e.clientY-tap0.y)<14&&performance.now()-tap0.t<400)tapSuper(tap0.gx,tap0.gy);tap0=null;});cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointerup',e=>{if(state==='volt')vmgUp();if(R&&R.s6)s6Up(e);if(R&&R.s7)s7Up(e);});cv.addEventListener('pointercancel',e=>{if(R&&R.s6)s6Up(e);if(R&&R.s7)s7Up(e);});cv.addEventListener('pointercancel',()=>{if(state==='volt')vmgUp();});cv.addEventListener('pointerup',e=>{if(state==='blaze')blazeUp();if(state==='side')sideUp(e);if(state==='s9r')s9RoomsUp(e);if(state==='s10')s10Up(e);});cv.addEventListener('pointercancel',e=>{if(state==='blaze')blazeUp();if(state==='side')sideUp(e);});cv.addEventListener('pointercancel',endDrag);
 const keys={};
 window.addEventListener('keydown',e=>{keys[e.key]=1;});window.addEventListener('keyup',e=>{keys[e.key]=0;});
 setInterval(()=>{if(state!=='play'||stunned('cmd'))return;const l=sxLimit();if(keys.ArrowLeft)SX=Math.max(-l,SX-9);if(keys.ArrowRight)SX=Math.min(l,SX+9);},16);
@@ -4753,7 +4979,7 @@ function ui(){
   /* a cutscene left running under a menu would sit invisibly on top of its buttons: drop it */
   if(state!=='intro'&&typeof clayer!=='undefined'&&clayer&&!clayer.hidden&&!(cine&&cine.done&&state==='s9ch')){if(cine)cine=null;clayer.hidden=true;for(const q of clayer.querySelectorAll('.cchoice,.cmini,.cshout'))q.remove();}
   hud.hidden=!(state==='play'||state==='pause')||!!(R&&(R.s6||R.s7));
-  ov.hidden=state==='play'||state==='intro'||state==='blaze'||state==='volt'||state==='side'||state==='drive'||state==='snipe'||state==='s9ch'||state==='s9volt'||state==='s9r'||state==='s9wait';
+  ov.hidden=state==='play'||state==='intro'||state==='blaze'||state==='volt'||state==='side'||state==='drive'||state==='snipe'||state==='s9ch'||state==='s9volt'||state==='s9r'||state==='s9wait'||state==='s10';
   resize();
   let html='';
   ov.classList.toggle('title-mode',state==='menu'||state==='splash');
@@ -4925,6 +5151,7 @@ else if(a==='lh'){LSEL.h[b.dataset.id]=!LSEL.h[b.dataset.id];const y=ov.scrollTo
   else if(a==='lgo'){loadGo();return;}
   else if(a==='s7retry'){const at=R.s7&&R.s7.phase==='boss'?'roof':(R.s7at||'start');SX=0;camX=0;R=null;s7Start(at,1);return;}
   else if(a==='s8retry'){const w=R.wave;SX=0;camX=0;R=null;s8Start(w,1);return;}
+  else if(a==='s10'){if(!legacy().current){legacyStart(save.mode||'normal');story('started_at_stage',{stage:'10'});}SX=0;camX=0;s10Start('core');return;}
   else if(a==='s9'){if(!legacy().current){legacyStart(save.mode||'normal');story('started_at_stage',{stage:'9'});}SX=0;camX=0;s9Start('wall');return;}
   else if(a==='s9as'){R.s9.assign[b.dataset.id]=b.dataset.r;const y=ov.scrollTop;ui();ov.scrollTop=y;return;}
   else if(a==='s9go'){s9RoomsGo();return;}
@@ -4967,7 +5194,7 @@ else if(a==='lh'){LSEL.h[b.dataset.id]=!LSEL.h[b.dataset.id];const y=ov.scrollTo
   else if(a==='intro2'){startIntro(()=>{state='options';ui();},SHOTS2);}
   else if(a==='intro'){startIntro(()=>{state='options';ui();});}
   else if(a==='next'){if(R.s8)s8Next();else if(R.forest)forestNext();else if(R.stage===3)startWave3(R.wave+1);else startWave_(R.wave+1);}
-  else if(a==='resume'){state=R&&R.pst==='s9r'&&R.s9&&R.s9.parties&&!(R.side&&R.side.on)?'s9r':R&&R.s7&&R.s7.on?'snipe':R&&R.s6&&R.s6.on?'drive':R&&R.side&&R.side.on?'side':'play';ui();last=performance.now();}
+  else if(a==='resume'){state=R&&R.pst==='s10'&&R.s10&&R.s10.on?'s10':R&&R.pst==='s9r'&&R.s9&&R.s9.parties&&!(R.side&&R.side.on)?'s9r':R&&R.s7&&R.s7.on?'snipe':R&&R.s6&&R.s6.on?'drive':R&&R.side&&R.side.on?'side':'play';ui();last=performance.now();}
   else if(a==='quit'||a==='menu'){R=null;state='menu';ui();}
   else if(a==='roster'){rosterBack=state==='menu'?'menu':state;if(state==='menu')R=null;state='roster';ui();ov.scrollTop=0;}
   else if(a==='rosterback'){state=rosterBack||'menu';ui();}
