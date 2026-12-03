@@ -166,6 +166,18 @@ Starts straight after the Stage 7 ending when everyone is alive. Side-scroller i
     - **Brute force:** Bruno holds the bridge's rails, the Commander braces him, the team jumps across; Rook is last over, then leaps back when Bruno and the Commander start to slip toward the void. Those three defend. If the squad is only Bruno, Rook and the Commander, Ending C.
     - **Indecisive** (timer runs out): Bruno smirks and throws the Commander onto the bridge; Rook vaults off Bruno to follow. The Commander and Rook fight the boss.
   - **Ending C:** the remaining party is subdued, taken to an alien facility, then the latter part of Ending D plays (the alien ship; they escape and find they're in space).
+  - **Who an option needs:** Ice bridge needs Frost, Shielded hope needs Hex (not drained), High voltage needs Volt, Brute force needs Bruno. Abrasive action works with any of the Commander, Rook and Nova who are there. An option whose needed hero is missing isn't shown.
+    - No Commander: he's simply not part of Abrasive action; in Brute force Blaze takes his place bracing Bruno.
+    - Indecisive with no Bruno: Rook vaults off the Commander. No Rook: just the Commander goes. No Commander and no Bruno: Ending C. No Commander: Rook still vaults off Bruno; no Commander and no Rook: Ending C.
+  - **Shielded hope timer:** one time limit. When it runs out, 2 attackers peel back to defend and there's no more time limit. If 2 or fewer are attacking when it runs out, Ending C.
+  - **Defenders:** defend on their own for now, no time limit, no risk.
+  - **The boss (top-down for now):** first form, the rogue speaker, fires lethal shots and goes down fairly easily. Cutscene: he laughs manically, "Stupid humans!", sheds his fake human skin: a 9-foot alien with a mean, scary face. **Nor'flak the Seeker.** Second form: opens portals for rogue agents, dual-wields two alien tech guns, spits acid that does damage over time.
+  - **Frost and Blaze** (cut off at the doors) only come back for the final scene, after Nor'flak is beaten and the sacrifice is chosen. They can't be the sacrifice.
+  - **The sacrifice:** the fight leaves the core's distribution system badly damaged; only manual activation works. The player picks who stays from those at the final battle.
+    - Picking the Commander: someone takes his place instead, first available in this order: Bruno (Blaze tries to go with him and is held back), Nova, Blaze, Volt, Frost, Hex, Rook. The Commander only goes himself if he's the only one left after the fight.
+    - Picking Blaze: she sets a wall of fire so no one can stop her; Bruno won't accept it, jumps through the fire and dies with her.
+    - Anyone else picked is the one sacrificed.
+  - **Endings A and B:** A needs all 8 heroes alive (counting the one who sacrifices). Fewer than 8: B.
 - **Stage 10:** final boss. Then the cure room: the distribution system is broken and must be launched by hand from inside, killing whoever stays.
   - The player picks who stays, anyone including the Commander. That hero is unavailable in the sequel. If the Commander is picked, a random hero takes his place (story reasons). Details when the stage is built.
 - **Final cutscene:** the survivors on the island shore watch the chemical spread, killing the undead, the mutated and the virus. A massive alien ship appears overhead; the team is beamed up and the ship leaves.
