@@ -1395,7 +1395,7 @@ function s10Update(dt){const N=R.s10,B=N.boss,H=HORDE();t+=dt;if(R.banner){R.ban
   const bxp=B&&!B.dead?B.x:0,byp=B&&!B.dead?B.y:-170,ids=N.att.filter(s9Alive);
   ids.forEach((id,i)=>{const P=N.pos[id];let vx=0,vy=0;
     if(id===N.ctl){const s=N.stick;if(s&&(s.dx||s.dy)){const m=Math.min(1,Math.hypot(s.dx,s.dy)/40),l=Math.hypot(s.dx,s.dy)||1;vx=s.dx/l*150*m;vy=s.dy/l*150*m;}
-      if(N.aim&&Math.abs(N.aim.dx)>4)P.face=Math.sign(N.aim.dx);}
+}
     else{/* on their own: keep a fighting distance from the boss, spread around him, step out of acid */
       P.rt-=dt;const inAcid=N.puddles.some(q=>Math.hypot(P.x-q.x,(P.y-q.y)*1.4)<q.r+10);
       if(P.rt<=0||inAcid){P.rt=1.4+Math.random()*1.6;const rg=S9_W[id].rg,want=Math.min(300,Math.max(170,rg*.75)),a0=Math.PI/2+(i-(ids.length-1)/2)*.55+(Math.random()-.5)*.6;
@@ -1403,7 +1403,7 @@ function s10Update(dt){const N=R.s10,B=N.boss,H=HORDE();t+=dt;if(R.banner){R.ban
       const dx=P.tx-P.x,dy=P.ty-P.y,d=Math.hypot(dx,dy);if(d>10){vx=dx/d*(inAcid?150:118);vy=dy/d*(inAcid?150:118);}}
     /* keep apart */
     for(const o of ids){if(o===id)continue;const Q=N.pos[o],dx=P.x-Q.x,dy=P.y-Q.y,d=Math.hypot(dx,dy);if(d<34&&d>0){vx+=dx/d*60;vy+=dy/d*60;}}
-    P.x+=vx*dt;P.y+=vy*dt;P.mv=Math.hypot(vx,vy)>20;if(Math.abs(vx)>8&&!(id===N.ctl&&N.aim))P.face=Math.sign(vx);
+    P.x+=vx*dt;P.y+=vy*dt;P.mv=Math.hypot(vx,vy)>20;if(Math.abs(vx)>8&&!(id===N.ctl&&N.firing))P.face=Math.sign(vx);
     const d0=Math.hypot(P.x,P.y);if(d0>S10_R-40){P.x*=(S10_R-40)/d0;P.y*=(S10_R-40)/d0;}});
   if(N.pos[N.ctl]){N.x=N.pos[N.ctl].x;N.y=N.pos[N.ctl].y;N.face=N.pos[N.ctl].face;}
   const pos=s10Members();
@@ -1430,17 +1430,16 @@ function s10Update(dt){const N=R.s10,B=N.boss,H=HORDE();t+=dt;if(R.banner){R.ban
   N.en=N.en.filter(e=>!e.dead||e.dt<1);
   /* bolts */
   for(const b of N.bolts){b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;for(const m of pos)if(b.life>0&&Math.hypot(b.x-m.x,(b.y-(m.y-30))*1.2)<20){b.life=0;s10Hurt(m.id,b.dmg);}}N.bolts=N.bolts.filter(b=>b.life>0);
-  /* your squad fires where you aim */
-  const A=N.aim;
-  for(const m of pos){const w=S9_W[m.id],k=m.id==='hex'&&R.s9.drained?.25:1,me=m.id===N.ctl;N.cd[m.id]=(N.cd[m.id]||0)-dt;if(N.cd[m.id]>0)continue;
-    const cands=N.en.filter(q=>!q.dead).concat(B&&!B.dead?[B]:[]);let e=null,best=1e9,ax=0,ay=0;
-    if(!me){/* the others pick their own targets: agents close by first, then the boss */
-      const near=cands.filter(q=>q!==B&&Math.hypot(q.x-m.x,q.y-m.y)<w.rg).sort((a,b)=>Math.hypot(a.x-m.x,a.y-m.y)-Math.hypot(b.x-m.x,b.y-m.y))[0];
-      e=near||(B&&!B.dead&&Math.hypot(B.x-m.x,B.y-m.y)<w.rg*1.3?B:null);if(!e)continue;m.P.face=e.x<m.x?-1:1;ax=(e.x-m.x)/(Math.hypot(e.x-m.x,e.y-m.y)||1);ay=(e.y-m.y)/(Math.hypot(e.x-m.x,e.y-m.y)||1);}
-    else{if(!A||!(A.dx||A.dy))continue;ax=A.dx/(Math.hypot(A.dx,A.dy)||1);ay=A.dy/(Math.hypot(A.dx,A.dy)||1);}
-    if(me)for(const q of cands){const vx=q.x-m.x,vy=q.y-m.y,d=Math.hypot(vx,vy);if(d>w.rg*1.4||d<1)continue;const c=(vx*ax+vy*ay)/d;if(c<.88)continue;const sc=d*(2-c);if(sc<best){best=sc;e=q;}}
+  /* firing: everyone shoots at their own locked target; the hero you control only fires while you hold FIRE */
+  N.lock=N.lock||{};const okT=q=>q&&!q.dead&&(q===B||N.en.includes(q));
+  for(const m of pos){const w=S9_W[m.id],k=m.id==='hex'&&R.s9.drained?.25:1,me=m.id===N.ctl;N.cd[m.id]=(N.cd[m.id]||0)-dt;
+    const L=okT(N.lock[m.id])?N.lock[m.id]:null,dist=q=>Math.hypot(q.x-m.x,q.y-m.y);let e=null;
+    if(me){e=L||(B&&!B.dead?B:null);if(e)m.P.face=e.x<m.x?-1:1;if(!N.firing||!e||dist(e)>w.rg*1.5||N.cd[m.id]>0)continue;}
+    else{if(N.cd[m.id]>0)continue;if(L&&dist(L)<w.rg*1.3)e=L;
+      else{const near=N.en.filter(q=>!q.dead&&dist(q)<w.rg).sort((a,b)=>dist(a)-dist(b))[0];e=near||(B&&!B.dead&&dist(B)<w.rg*1.3?B:null);}
+      if(!e)continue;m.P.face=e.x<m.x?-1:1;}
+    const cands=N.en.filter(q=>!q.dead).concat(B&&!B.dead?[B]:[]);
     N.cd[m.id]=w.r*(m.id==='hex'&&R.s9.drained?2:1);const dmg=st(m.id).dmg*w.d*k,col=SIDE_W[m.id]?SIDE_W[m.id].col:'#ffd27a';SND.shot(SHOT_KIND&&SHOT_KIND[m.id]||'rifle',0);
-    if(!e){N.shots.push({x1:m.x,y1:m.y-30,x2:m.x+ax*w.rg,y2:m.y+ay*w.rg-30,t:.06,col});continue;}
     N.shots.push({x1:m.x,y1:m.y-30,x2:e.x,y2:e.y-(e===B?(N.ph===1?45:75):40),t:.08,col});s10Hit(e,dmg);
     if(w.ch){let cur=e;for(let k2=0;k2<2;k2++){const nx=cands.filter(q=>!q.dead&&q!==cur&&Math.hypot(q.x-cur.x,q.y-cur.y)<160)[0];if(!nx)break;N.shots.push({x1:cur.x,y1:cur.y-40,x2:nx.x,y2:nx.y-40,t:.1,col:'#cfe6ff'});s10Hit(nx,dmg*.6);cur=nx;}}}
   for(const s2 of N.shots)s2.t-=dt;N.shots=N.shots.filter(s2=>s2.t>0);
@@ -1464,7 +1463,7 @@ function s10PeelBack(){const N=R.s10,att=N.att.filter(s9Alive);
   pick(1,()=>{R.banner={txt:'THE SHIELD IS DOWN · KEEP FIGHTING',t:2.6,col:'#ffc53d'};state='s10';ui();last=performance.now();});}
 
 /* drawing */
-function s10Draw(){const N=R.s10,c=N.cam,YS=.56,Z=.66,X=x=>(x-c.x),Y=y=>(y-c.y)*YS;
+function s10Draw(){const N=R.s10,c=N.cam,YS=.56,Z=.66,X=x=>(x-c.x),Y=y=>(y-c.y)*YS;N.view={cx:c.x,cy:c.y,Z,YS};
   ctx.fillStyle='#07060b';ctx.fillRect(0,0,WW,WH);ctx.save();ctx.translate(WW/2,WH*.62);ctx.scale(Z,Z);
   /* the void and the platform */
   for(let i=0;i<40;i++){const sx=(hash3(i,1,10)*WW*1.4-c.x*.2)%WW-WW/2/Z,sy=(hash3(i,2,10)*WH)/Z-WH*.62/Z;ctx.fillStyle='rgba(182,242,58,'+(.05+.08*hash3(i,3,10))+')';ctx.fillRect(sx,sy,2,2);}
@@ -1491,10 +1490,12 @@ function s10Draw(){const N=R.s10,c=N.cam,YS=.56,Z=.66,X=x=>(x-c.x),Y=y=>(y-c.y)*
       if(e.flash>0&&!e.dead){ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.arc(x,y-46,18,0,6.283);ctx.fill();}}});
   const pos=s10Members(),mv=N.stick&&(N.stick.dx||N.stick.dy);
   for(const m of pos)items.push({y:m.y,f:()=>{const x=X(m.x),y=Y(m.y);ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(x,y,16,5,0,0,6.283);ctx.fill();
-      const mvv=m.P.mv,sh=(N.cd[m.id]||0)>0&&(m.id!==N.ctl||N.aim);if(m.id===N.ctl){ctx.strokeStyle='#ffc53d';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x,y,22,7,0,0,6.283);ctx.stroke();}
+      const mvv=m.P.mv,sh=(N.cd[m.id]||0)>0&&(m.id!==N.ctl||N.firing);if(m.id===N.ctl){ctx.strokeStyle='#ffc53d';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x,y,22,7,0,0,6.283);ctx.stroke();}
       if(!s7SideSpr(m.id,mvv?'run':sh?'shoot':'idle',Math.floor(t*(mvv?11:6))+m.id.length,x,y,m.id==='bruno'?84:76,(m.P.face||1)<0)){ctx.fillStyle=m.id==='cmd'?'#ffc53d':HEROES[m.id].color;ctx.fillRect(x-9,y-60,18,60);}
       if(N.poison[m.id]){ctx.fillStyle='rgba(120,220,40,.35)';ctx.beginPath();ctx.arc(x,y-40,22,0,6.283);ctx.fill();}}});
   items.sort((a,b)=>a.y-b.y).forEach(i=>i.f());
+  {const L=N.lock&&N.lock[N.ctl],T=L&&!L.dead&&(L===B||N.en.includes(L))?L:(B&&!B.dead?B:null);if(T){const h=T===B?(N.ph===1?90:128):92,x=X(T.x),y=Y(T.y)-h*.5,r=h*.42,sp=t*2;
+    ctx.strokeStyle=N.firing?'#ff4d5e':'#ffc53d';ctx.lineWidth=3;for(let q=0;q<4;q++){const a=sp+q*Math.PI/2;ctx.beginPath();ctx.arc(x,y,r,a,a+.9);ctx.stroke();}}}
   for(const a of N.acid){const k=a.t/a.T,x=a.x0+(a.x1-a.x0)*k,y=a.y0+(a.y1-a.y0)*k-Math.sin(k*Math.PI)*120;
     if(gli){const ang=Math.atan2((a.y1-a.y0)*YS-Math.cos(k*Math.PI)*120*Math.PI/a.T*.3,a.x1-a.x0)+Math.PI;ctx.save();ctx.translate(X(x),Y(y));ctx.rotate(ang);ctx.drawImage(gli,-12,-gli.height*.12,gli.width*.24,gli.height*.24);ctx.restore();}else{ctx.fillStyle='#8fe23a';ctx.beginPath();ctx.arc(X(x),Y(y),9,0,6.283);ctx.fill();}}
   for(const b of N.bolts){if(bli&&b.col==='#b6f23a'){ctx.save();ctx.translate(X(b.x),Y(b.y));ctx.rotate(Math.atan2(b.vy*YS,b.vx));ctx.drawImage(bli,-bli.width*.15,-bli.height*.15,bli.width*.3,bli.height*.3);ctx.restore();}
@@ -1514,16 +1515,22 @@ function s10HUD(){const N=R.s10,B=N.boss;
   if(N.tl!=null){ctx.fillStyle=N.tl<30&&t%1<.5?'#ff4d5e':'#cfa8ff';ctx.font='13px Bungee, Impact, sans-serif';ctx.textAlign='center';ctx.fillText('SHIELD · '+fmtClock(Math.max(0,N.tl)),WW/2,106);}
   ctx.fillStyle='#0d1016cc';ctx.beginPath();ctx.arc(WW-24,22,18,0,6.283);ctx.fill();ctx.fillStyle='#efe6dc';ctx.font='11px Bungee, Impact, sans-serif';ctx.textAlign='center';ctx.fillText('II',WW-24,26);
   const stk=(s,col)=>{const m=Math.hypot(s.dx,s.dy*.56)||1,r=Math.min(40,m),k=r/m;ctx.strokeStyle=col.replace('A','.5');ctx.lineWidth=2;ctx.beginPath();ctx.arc(s.x0,s.y0,40,0,6.283);ctx.stroke();ctx.fillStyle=col.replace('A','.65');ctx.beginPath();ctx.arc(s.x0+s.dx*k,s.y0+s.dy*.56*k,14,0,6.283);ctx.fill();};
-  if(N.stick)stk(N.stick,'rgba(255,197,61,A)');if(N.aim)stk(N.aim,'rgba(255,77,94,A)');
-  if(!N.stick&&!N.aim){ctx.fillStyle='#cfc6b8';ctx.font='10px Bungee, Impact, sans-serif';ctx.textAlign='left';ctx.fillText('LEFT SIDE: DRAG TO MOVE · TAP A PORTRAIT TO SWITCH',14,WH-14);ctx.textAlign='right';ctx.fillText('RIGHT SIDE: DRAG TO AIM AND FIRE',WW-14,WH-14);}
+  if(N.stick)stk(N.stick,'rgba(255,197,61,A)');
+  ctx.globalAlpha=.85;ctx.fillStyle=N.firing?'#ff4d5e':'#0d1016cc';ctx.beginPath();ctx.arc(WW-64,WH-62,40,0,6.283);ctx.fill();ctx.strokeStyle='#ff4d5e';ctx.lineWidth=3;ctx.stroke();ctx.globalAlpha=1;ctx.fillStyle='#efe6dc';ctx.font='13px Bungee, Impact, sans-serif';ctx.textAlign='center';ctx.fillText('FIRE',WW-64,WH-57);
+  if(!N.stick&&!N.firing){ctx.fillStyle='#cfc6b8';ctx.font='10px Bungee, Impact, sans-serif';ctx.textAlign='left';ctx.fillText('DRAG TO MOVE · TAP AN ENEMY TO LOCK ON · TAP A PORTRAIT TO SWITCH',14,WH-14);}
   if(R.banner){const b=R.banner;ctx.globalAlpha=Math.min(1,b.t*2);ctx.fillStyle='#0d1016cc';ctx.fillRect(0,130,WW,36);ctx.fillStyle=b.col||'#ffc53d';ctx.font='15px Bungee, Impact, sans-serif';ctx.textAlign='center';ctx.fillText(b.txt,WW/2,154);ctx.globalAlpha=1;}}
 function s10Down(e){const N=R.s10,rc=cv.getBoundingClientRect(),x=(e.clientX-rc.left-ox)/scale,y=(e.clientY-rc.top-oy)/scale;try{cv.setPointerCapture(e.pointerId);}catch(_){}
   if(Math.hypot(x-(WW-24),y-22)<26){R.pst='s10';state='pause';ui();return;}
   if(y<54){const ids=N.att.filter(s9Alive),i=Math.floor((x-8)/40);if(i>=0&&i<ids.length){N.ctl=ids[i];N.stick=null;SND.click();}return;}
-  if(x>WW/2)N.aim={x0:x,y0:y,dx:0,dy:0,pid:e.pointerId};else N.stick={x0:x,y0:y,dx:0,dy:0,pid:e.pointerId};}
+  if(Math.hypot(x-(WW-64),y-(WH-62))<44){N.firing=true;N.firePid=e.pointerId;return;}
+  /* tap an enemy to lock the controlled hero onto it */
+  const V=N.view;if(V){const B=N.boss,sx=q=>WW/2+V.Z*(q.x-V.cx),sy=q=>WH*.62+V.Z*(q.y-V.cy)*V.YS;let best=null,bd=1e9;
+    for(const q of N.en.filter(q=>!q.dead).concat(B&&!B.dead?[B]:[])){const h=(q===B?(N.ph===1?90:128):92)*V.Z,cx=sx(q),cy=sy(q)-h/2,d=Math.hypot((x-cx)/Math.max(18,h*.35),(y-cy)/(h*.6));if(d<1.25&&d<bd){bd=d;best=q;}}
+    if(best){N.lock=N.lock||{};N.lock[N.ctl]=best;SND.click();return;}}
+  N.stick={x0:x,y0:y,dx:0,dy:0,pid:e.pointerId};}
 function s10Move(e){const N=R.s10,rc=cv.getBoundingClientRect(),x=(e.clientX-rc.left-ox)/scale,y=(e.clientY-rc.top-oy)/scale;
-  if(N.aim&&N.aim.pid===e.pointerId){N.aim.dx=x-N.aim.x0;N.aim.dy=(y-N.aim.y0)/.56;return;}if(N.stick&&N.stick.pid===e.pointerId){N.stick.dx=x-N.stick.x0;N.stick.dy=(y-N.stick.y0)/.56;}}
-function s10Up(e){if(!(R&&R.s10))return;const N=R.s10,id=e&&e.pointerId;if(N.aim&&(id==null||N.aim.pid===id))N.aim=null;if(N.stick&&(id==null||N.stick.pid===id))N.stick=null;}
+  if(N.stick&&N.stick.pid===e.pointerId){N.stick.dx=x-N.stick.x0;N.stick.dy=(y-N.stick.y0)/.56;}}
+function s10Up(e){if(!(R&&R.s10))return;const N=R.s10,id=e&&e.pointerId;if(N.firing&&(id==null||N.firePid===id))N.firing=false;if(N.stick&&(id==null||N.stick.pid===id))N.stick=null;}
 
 /* ---------- the sacrifice and the endings ---------- */
 function s10Sacrifice(){const N=R.s10,pool=N.att.concat(N.def).filter(s9Alive).filter((v,i,a)=>a.indexOf(v)===i);N.pool=pool;
