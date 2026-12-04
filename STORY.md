@@ -195,3 +195,7 @@ Starts straight after the Stage 7 ending when everyone is alive. Side-scroller i
   - Floor 2: head left, grunts from both sides. Volt is trapped in the Power Lab behind debris and fire ("ARGH!"). Hex's melee clears the debris, then Rook's or the Commander's melee kicks the door in. No hint is given. Volt joins.
   - Floor 3: grunts walk toward Bruno and Blaze's barricade; ~20 attack it and peel off when shot. Bruno and Blaze give cover fire. With a few grunts left a Brute bursts through a door. Volt is best against it, then Hex, the Commander, Rook; Rook's blade is best up close.
 - The clock stops when the squad reaches the fight. If it runs out first, the barricade falls and Bruno and Blaze are lost for good.
+
+## Roadmap after the full build (Dec 2026)
+1. Bug fixes, balance tests, gameplay and level design changes (any board may be reworked).
+2. Then a full refresh of all character models and cutscenes so everything matches.
