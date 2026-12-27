@@ -199,3 +199,6 @@ Starts straight after the Stage 7 ending when everyone is alive. Side-scroller i
 ## Roadmap after the full build (Dec 2026)
 1. Bug fixes, balance tests, gameplay and level design changes (any board may be reworked).
 2. Then a full refresh of all character models and cutscenes so everything matches.
+
+### Items to look at (not decided)
+- Menu/title theme: review whether it feels too familiar or generic (D minor i-VI-iv-V loop, 16 bars, melody every other pass). Might keep as is.
